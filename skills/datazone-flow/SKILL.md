@@ -21,10 +21,10 @@ flows:
   - path: flows/weather.yml
 ```
 
-**Invalid flows are skipped silently.** Unlike every other resource, a flow that fails
-validation does not fail the deploy — it is logged and ignored. If your flow does not
-appear after a push, it did not validate. Never assume a green deploy means the flow
-loaded.
+**An invalid flow fails the whole deploy** (since 1.8.2; before, it was skipped
+silently). Nothing from that push is loaded. The errors are in the activity's
+**Validating files** step, each with the flow's path and, for a node error, the node id.
+Fix the flow and push again.
 
 ## Document structure
 
@@ -223,13 +223,19 @@ datazone flow runs logs <run_id>                               # step logs
 datazone flow schedule create <flow_id> --name daily --expression '0 6 * * *' --parameters '{...}'
 ```
 
+**At most 4 runs per project at once** (`CREATED` or `RUNNING`). A manual or API run
+past the limit returns `429`; a scheduled tick at the limit is skipped, not queued. A
+schedule that fires faster than the flow finishes will skip ticks.
+
 A cron expression that can never fire (for example `0 0 30 2 *`, 30 February) is
 rejected with a 422 `Cron expression has no upcoming date`.
 
 ## Gotchas
 
-- **Invalid flows are skipped, not reported as deploy failures.** Confirm the flow
-  exists after pushing.
+- **An invalid flow fails the deploy and blocks everything else in that push.**
+  Validate before pushing.
+- **4 concurrent runs per project.** The 5th manual run gets `429`; a 5th scheduled
+  tick is dropped.
 - **Bracket syntax in `llm_call` is not the same as the Python syntax in `if`.** Mixing
   them is the most common error.
 - **`from_port` is required on `if` connections.**
@@ -248,8 +254,8 @@ rejected with a 422 `Cron expression has no upcoming date`.
 
 ## Verifying
 
-Validate the document **before** pushing. Because invalid flows are skipped silently,
-this is the only place you see the errors:
+Validate the document **before** pushing. An invalid flow fails the whole deploy, so
+catch the errors here first:
 
 ```bash
 datazone flow validate -f flows/triage.yml
@@ -263,7 +269,7 @@ curl -H "x-api-key: $DATAZONE_API_KEY" \
   "https://<your-host>/api/v1/flow/list?filters=\[project.\$id\]\[\$eq\]:<project_id>"
 ```
 
-A flow missing from that list failed validation.
+A failed deploy lists each flow error under **Validating files** in the activity.
 
 ## Related
 

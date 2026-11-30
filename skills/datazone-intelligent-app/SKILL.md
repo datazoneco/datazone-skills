@@ -170,7 +170,8 @@ query (`title`, `description`, `icon`, `badge_text`, …).
 
 `line`, `bar`, `vertical_bar`, `composed`, and `heatmap` support an `axis` block. Every
 declared axis must be referenced by at least one metric's `axis_name`, and in vertical
-layout either all metrics set `axis_name` or none do.
+layout either all metrics set `axis_name` or none do. An axis can also set `label` (a
+title, `left`/`right` axes only) and a fixed `min`/`max` range (`min` < `max`).
 
 ## Layout
 

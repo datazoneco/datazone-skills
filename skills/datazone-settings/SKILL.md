@@ -229,6 +229,22 @@ DELETE /notification-channel/delete/{id}   # also deletes the reports that use i
   dropped.
 - `smtp_port` defaults to `587`, `use_tls` to `true`.
 
+### Export delivery
+
+Which ways members may receive exports (`organisation:manage`):
+
+```bash
+PUT /organisation/update-export-settings/{org_id}
+{"allowed_delivery_types": ["DOWNLOAD", "MAIL", "DRIVE"]}
+```
+
+- `DOWNLOAD`, `MAIL` (through an email channel), `DRIVE` (a SharePoint, OneDrive or Google
+  Drive source folder, since 1.8.2). All are on by default; at least one is required.
+- The UI only offers allowed ones and the API refuses the others with 400
+  `ExportDeliveryTypeNotAllowedError`.
+- `DRIVE` needs a drive source and read access to it. For Google Drive, share the folder
+  with the service account with edit access.
+
 ### Audit logs and usage analytics
 
 The audit log records every authenticated **write** request (`POST`, `PUT`, `PATCH`,

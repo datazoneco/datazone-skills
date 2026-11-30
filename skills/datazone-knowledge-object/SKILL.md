@@ -1,6 +1,6 @@
 ---
 name: datazone-knowledge-object
-description: Use when defining or changing a Datazone Knowledge Object — versioned business entities declared in YAML with fields, primary keys, relationships, and action handlers. Triggers on "knowledge object", "datazone object", editing a file registered under `objects:` in config.yml, object relationships, or an object stuck in PENDING_MIGRATION.
+description: Use when defining or changing a Datazone Knowledge Object — versioned business entities declared in YAML with fields, primary keys, relationships, and action handlers, standalone or backed by a dataset or view. Triggers on "knowledge object", "datazone object", "backed object", editing a file registered under `objects:` in config.yml, object relationships, or an object stuck in PENDING_MIGRATION or ERROR.
 ---
 
 # Defining Datazone Knowledge Objects
@@ -59,6 +59,7 @@ Several objects can share one file, separated by `---`.
 | `db_column` / `db_type` | – | Override storage name and type |
 | `relationship` | – | See below |
 | `options` | – | Allowed values for a `str` field; renders as a dropdown |
+| `source_column` | – | Backed objects only. See [Backed objects](#backed-objects) |
 
 The type list is closed. Anything else — `decimal`, `json`, `uuid` — fails validation
 with the supported list in the error.
@@ -68,33 +69,95 @@ deploy rather than being ignored.
 
 ## Relationships
 
-A relationship field stores the *related instance's key*:
+A relationship field holds the **related instance's primary key value** (not its `_key`):
 
 ```yaml
 fields:
-  - name: department
-    type: str
+  - name: department_id
+    type: int                 # str, int or date
+    optional: true
     relationship:
-      - object: Department
+      - object: Department    # Department's only key field is `id`, so this holds an id
 ```
 
-The referenced object does not need to exist yet. If it has no definition on the branch,
-the relationship is recorded as `BROKEN` rather than failing the deploy — so a typo in
-the target name is silent. Check the object's relationship status after deploying.
+- Type must be `str`, `int`, or `date`. `int`/`date` must match the related key's type;
+  `str` can hold any key.
+- **Composite key** on the related object: one field per key field, each naming it with
+  `field`. Together they are one link:
+
+  ```yaml
+  - name: order_id
+    type: str
+    optional: true
+    relationship: [{object: OrderLine, field: order_id}]
+  - name: line_no
+    type: int
+    optional: true
+    relationship: [{object: OrderLine, field: line_no}]
+  ```
+
+- **Writes are checked.** A value with no matching instance returns 400
+  (`missing_relationships`); a composite link set only partly returns 400
+  (`incomplete_relationship`).
+- A missing target object, or a field that matches none of its key fields, is recorded as
+  `BROKEN` rather than failing the deploy — so a typo in the target name is silent. Check
+  the object's relationships after deploying.
+- Relationships stored `_key` before 1.8.2; existing values were converted to primary
+  key values.
 
 ## Settings
 
 ```yaml
 settings:
   object_type: STANDALONE      # STANDALONE (default) or BACKED
-  backed_dataset: employees    # required for BACKED
-  store_versions: true         # keep previous instance versions
+  source: {type: dataset, id: <dataset id>}   # BACKED only; dataset or view
+  store_versions: true         # default true: keep previous instance versions
   icon: Users                  # Lucide icon
   label_column: name           # field shown as the instance label
 ```
 
 - **STANDALONE** — instances are written through the object API.
-- **BACKED** — instances come from an existing dataset named by `backed_dataset`.
+- **BACKED** — instances are the rows of `source`. Setting `source` makes it BACKED.
+
+## Backed objects
+
+A backed object puts an object on top of an existing dataset or view of the **same
+project**. Source fields read columns; custom fields (no `source_column`) are stored by
+Datazone and are the only editable ones.
+
+```yaml
+name: Invoice
+fields:
+  - name: InvoiceID
+    source_column: InvoiceID
+    db_type: Nullable(String)     # must equal the column's ClickHouse type exactly
+    primary_key: true
+  - name: CustomerID
+    source_column: CustomerID
+    db_type: Nullable(Int64)
+    relationship: [{object: Customer}]
+  - name: review_status           # custom field: optional or with a default
+    type: str
+    default: open
+settings:
+  source: {type: dataset, id: 6ae9e2eac98b6f2992c4f0ec}
+  label_column: InvoiceID
+```
+
+- **Source fields:** `db_type` required; `type`/`optional` are derived from it
+  (`Nullable(Int64)` → optional `int`; `Array`, `Map`, `JSON`… → `other`, read-only and
+  not a key). No `default` or `db_column`. Always read-only.
+- **Primary key** must be source fields, with no `NULL`s and unique across the source.
+- **Custom fields** must be `optional` or have a `default`.
+- **Get exact types first:**
+  `GET /knowledge-object/source-columns?project=<id>&source_type=dataset&source_id=<id>`
+  → use each `clickhouse_type` as `db_type`.
+- **No create, batch or delete** on instances (400). `PATCH` only custom fields.
+- **History** lists custom-field edits only; a never-edited instance has none.
+- Dataset sources refresh on every new dataset transaction; view sources are live.
+- The source is re-validated on every deploy. If it no longer matches (missing column,
+  type change, duplicate or NULL keys), the object goes to `ERROR`. Fix the source, then
+  `POST /knowledge-object/retry-migration/<id>?branch=main`.
 
 ## Actions
 
@@ -124,25 +187,26 @@ PENDING_MIGRATION → MIGRATING → READY
 end in `ERROR` at the migration step, so check the object's status rather than only the
 deploy status.
 
-## The primary key trap
+## What you cannot change
 
-Instance keys are a hash over the primary key columns — specifically over each column's
-`(name, db_column, type, db_type)`, **in order**.
+The deploy fails if you change, for an existing object:
 
-That means adding, removing, renaming, reordering, or retyping a primary key column
-**changes the identity of every existing instance**. Relationships pointing at those
-instances break, because they store the old key.
+- the **primary key** — adding, removing, renaming, reordering, or retyping a key field
+  (instance keys are a hash over the key columns, in order);
+- `object_type` (STANDALONE ↔ BACKED);
+- `source` of a backed object.
 
-Treat the primary key as immutable once an object holds data. If you must change it,
-plan a data migration rather than editing the YAML in place.
+Create a new object instead, and plan a data migration.
 
 ## Gotchas
 
 - **At least one primary key field is mandatory**; an object with none fails validation.
 - **Unknown keys fail the deploy** — `extra="forbid"` everywhere.
 - **A broken relationship does not fail the deploy.** Verify the target name yourself.
-- **Reordering primary key fields is a breaking change**, even though the diff looks
+- **Relationship fields hold the related primary key value**, not `_key`.
+- **Reordering primary key fields fails the deploy**, even though the diff looks
   cosmetic.
+- **Backed `db_type` must match exactly** — `Int64` is not `Nullable(Int64)`.
 - **Removing the entry from `config.yml` deletes the object** and schedules cleanup of
   its data.
 - `options` only applies to `str` fields.

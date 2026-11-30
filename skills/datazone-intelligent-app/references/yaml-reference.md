@@ -124,6 +124,24 @@ Axis rules: every axis declared in `axis` must be referenced by at least one met
 `axis_name`. Under `chart_config.layout: vertical`, either all metrics set `axis_name`
 or none do. Under horizontal layout, axis `position` must be `left` or `right`.
 
+Axis keys: `name`, `position` (`left` default, `right`, `top`, `bottom`), `format`,
+`hidden`, and since 1.8.2:
+
+| Key | Type | Notes |
+|---|---|---|
+| `label` | string | Title drawn along the axis. `left`/`right` only; on `top`/`bottom` it fails validation |
+| `min` | number | Fixed start of the value range (default `0`) |
+| `max` | number | Fixed end (default: data maximum). `min >= max` fails validation |
+
+```yaml
+axis:
+  - name: pct_axis
+    position: left
+    label: "Survival %"
+    min: 80
+    max: 100
+```
+
 #### dimensions
 
 | Key | Type | Notes |
