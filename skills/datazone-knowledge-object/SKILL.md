@@ -1,6 +1,6 @@
 ---
 name: datazone-knowledge-object
-description: Use when defining or changing a Datazone Knowledge Object — versioned business entities declared in YAML with fields, primary keys, relationships, and action handlers, standalone or backed by a dataset or view. Triggers on "knowledge object", "datazone object", "backed object", editing a file registered under `objects:` in config.yml, object relationships, or an object stuck in PENDING_MIGRATION or ERROR.
+description: Use when defining or changing a Datazone Knowledge Object — versioned business entities declared in YAML with fields, primary keys, relationships, and action handlers, standalone or backed by a dataset or view. Triggers on "knowledge object", "datazone object", "backed object", editing a file registered under `objects:` or `metrics:` in config.yml, object relationships, metrics (`AGG()`, metrics files), semantic queries (`/semantic-query/execute`), or an object stuck in PENDING_MIGRATION or ERROR.
 ---
 
 # Defining Datazone Knowledge Objects
@@ -60,6 +60,7 @@ Several objects can share one file, separated by `---`.
 | `relationship` | – | See below |
 | `options` | – | Allowed values for a `str` field; renders as a dropdown |
 | `source_column` | – | Backed objects only. See [Backed objects](#backed-objects) |
+| `dimension` | – | `{is_time: true}` makes it a time dimension. `date`/`datetime` already are |
 
 The type list is closed. Anything else — `decimal`, `json`, `uuid` — fails validation
 with the supported list in the error.
@@ -174,6 +175,91 @@ actions:
 valid Python identifier. Anything else fails validation. The file must be committed to
 the repository.
 
+## Metrics
+
+Named aggregate formulas, queried by name instead of SQL. Two kinds:
+
+| | Object metric | Metrics file metric |
+|---|---|---|
+| Where | `metrics:` in the object YAML | A file registered under `metrics:` in `config.yml` |
+| Fields | Unqualified: `total_amount` | Qualified: `Order.status` |
+| Reuse | – | `AGG(Object.metric)` |
+| Query name | `Invoice.invoiced_amount` | `collection_rate` (unique in the organisation) |
+
+```yaml
+# objects/invoice.yml
+metrics:
+  - name: invoiced_amount
+    label: Invoiced
+    expression: {sql: SUM(total_amount)}
+    format: "$0,0"
+  - name: outstanding_amount
+    expression: {sql: "sumIf(total_amount, status = 'Unpaid')"}
+```
+
+```yaml
+# metrics/sales.yml (config.yml: metrics: [{path: metrics/sales.yml}])
+metrics:
+  - name: collection_rate
+    label: Collection Rate
+    expression:
+      sql: 1 - AGG(Invoice.outstanding_amount) / NULLIF(AGG(Invoice.invoiced_amount), 0)
+    format: "0.0%"
+    ai_context: {synonyms: [paid ratio, payment rate]}
+```
+
+Keys: `name`, `expression.sql` (required), `label`, `description`, `format`, `ai_context`.
+
+Rules:
+
+- The SQL must aggregate. No subqueries. Helpers allowed: `to*`, `multiIf`, `ifNull`,
+  `isNull`, `dateTrunc`, `formatDateTime`… — `dictGet`, `file`, `url`, `s3`, `remote` are
+  rejected.
+- Each aggregate is computed on its own object, joined many-to-one to the query's
+  dimensions, then combined — no double counting. The path between two objects must be
+  unique.
+- Object metrics are run once on the view after migration. A failing one lands in
+  `definition.metric_errors` and cannot be queried.
+- Changing metrics does not trigger a migration.
+
+**Not supported yet:**
+
+| Need | Do instead |
+|---|---|
+| Mixed aggregation levels (share of total). `OVER` compiles to invalid SQL | Compute the share in the client, or query the total separately |
+| A metrics file metric using another metrics file metric | Make the parts object metrics and combine with `AGG()` |
+
+Wrap a part that may have no rows in `ifNull(AGG(...), 0)`, or the result is `NULL`.
+
+## Semantic query
+
+```bash
+curl -X POST -H "x-api-key: $DATAZONE_API_KEY" -H "Content-Type: application/json" \
+  "https://<your-host>/api/v1/semantic-query/execute" -d '{
+    "metrics": ["average_order_value"],
+    "dimensions": ["Customer.region", "Order.created_at:month"],
+    "filters": [{"field": "Order.status", "op": "eq", "value": "Completed"}],
+    "order_by": [{"name": "average_order_value", "desc": true}],
+    "limit": 1000
+  }'
+# → {"sql": "...", "columns": [...], "data": [{...}], "row_count": 9}
+```
+
+| Key | Value |
+|---|---|
+| `metrics` | `Object.metric` or a metrics file metric name (required) |
+| `dimensions` | `Object.field`, or `Object.field:day\|week\|month\|quarter\|year` for time fields |
+| `filters[].op` | `eq ne gt gte lt lte` (one value), `in not_in` (list), `is_null is_not_null` (no value) |
+| `order_by` | Only requested metrics or dimensions. Defaults to the dimensions |
+| `limit` | Default 1000, max 10000 |
+
+- Reads **`main` only**, `READY` objects the caller can read, **across the organisation**
+  by object name.
+- `POST /semantic-query/compile` returns the SQL without running it — use it to check a
+  query.
+- A query that cannot be answered returns 400 with the reason in `detail.error`, e.g.
+  `cannot reach 'Product' from 'Order': no many-to-one relationship path`.
+
 ## The migration lifecycle
 
 Changing an object is not instant. After a push the object moves through:
@@ -210,6 +296,8 @@ Create a new object instead, and plan a data migration.
 - **Removing the entry from `config.yml` deletes the object** and schedules cleanup of
   its data.
 - `options` only applies to `str` fields.
+- **Semantic queries ignore branches.** A metric on a feature branch is not queryable
+  until it is merged to `main`.
 
 ## Verifying
 
@@ -226,3 +314,5 @@ curl -H "x-api-key: $DATAZONE_API_KEY" \
 - `datazone-project-setup` — the deploy loop
 
 Official docs: https://docs.datazone.co/reference/knowledge-objects/overview
+Metrics: https://docs.datazone.co/reference/knowledge-objects/metrics
+Semantic query: https://docs.datazone.co/reference/knowledge-objects/semantic-query
