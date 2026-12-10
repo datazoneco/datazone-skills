@@ -37,7 +37,7 @@ cp -r datazone-skills/skills/datazone-intelligent-app ~/.claude/skills/
 | `datazone-intelligent-app` | Building and debugging Intelligent App dashboards — charts, filters, tabs, widgets |
 | `datazone-endpoint` | Exposing a query, action, or vector search as a REST API |
 | `datazone-flow` | Declarative YAML orchestration — LLM, decision, SQL, REST, action, pipeline/extract run, and Python nodes |
-| `datazone-knowledge-object` | Versioned business entities — fields, primary keys, relationships, actions |
+| `datazone-knowledge-object` | Versioned business entities — fields, primary keys, relationships, actions, metrics, semantic queries |
 | `datazone-api` | Calling the Datazone REST API — auth, filters, sorting, pagination, links |
 | `datazone-settings` | Organisation admin — users, invites, roles and project roles, policies, API keys, notification channels, audit and export logs, quotas, usage analytics ("token usage last month") |
 | `datazone-container` | Long-running services from a Dockerfile or image — `config.yml`, access levels, deploys, `Container(...).get_client()`, filling Empty Vectors with the `Vector` SDK |
