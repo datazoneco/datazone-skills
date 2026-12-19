@@ -26,7 +26,7 @@ The steps run in this order, and the first failure stops the deploy:
 | `CONFIG_FILE_CHECK` | `Alias must be unique` | Two entries share an `alias` |
 | `FETCHED_CODE` | `Pipeline file not found` | `path` does not match the file |
 | `VALIDATE_SYNTAX` | A Python syntax error with its `path` | Fix the syntax |
-| `PIPELINE_CHECK` | `name 'X' is not defined` (no path given) | A module-level name in a decorator argument, or a forward reference |
+| `PIPELINE_CHECK` | `Unsupported expression in a @transform decorator` (`expression` and `line` in `detail`, no path) | A module-level name in a decorator argument, or a forward reference |
 | `PIPELINE_CHECK` | `Input.__init__() got an unexpected keyword argument 'output_name'` | `Input(t, "name")` |
 | `PIPELINE_CHECK` | `Dataset with alias X does not exist.` | Run the producer once, then push the consumer |
 | `PIPELINE_CHECK` | `No pipeline definition found` | A registered file with no `@transform` |

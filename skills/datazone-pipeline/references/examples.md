@@ -226,7 +226,7 @@ def label_totals(totals):
 - Datasets can be read by either engine, whoever wrote them.
 - The whole repository is checked out at run time with its root on `sys.path`, so
   shared code imports by its path from the root. Use it in the body; in a decorator
-  argument it is a `NameError` at deploy.
+  argument it fails the deploy with `Unsupported expression in a @transform decorator`.
 
 ## Starter template
 

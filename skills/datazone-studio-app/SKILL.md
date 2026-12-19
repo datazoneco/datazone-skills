@@ -47,7 +47,10 @@ Registration is what makes the app appear in Datazone. It does **not** build it.
    served `url`, relative to where the Datazone frontend is mounted: on a deployment served
    under `/app`, open `https://<your-host>/app/studio/…`, not `https://<your-host>/studio/…`
 
-The real build runs in the sandbox (`npm install && vite build`), but when Node is
+The real build runs in the sandbox: `npm install`, then the app's own `tsc`, then `vite
+build`. **`tsc` fails the build only on undefined names** (TS2304, TS2552, TS18004: a
+missing state variable, an un-imported component). Other type errors are logged and the
+build goes on. Apps without `tsconfig.json` or TypeScript skip the check. When Node is
 available, run `npm install && npx tsc --noEmit && npx vite build` in `studio/<alias>/`
 before pushing. It catches type errors and missing imports in seconds rather than one
 build later. Vite 7 needs Node 20.19+ or 22.12+; an older one warns or fails here, not in the
@@ -419,6 +422,8 @@ same-origin, so you will need to be signed in there).
 
 ## Gotchas
 
+- **`Cannot find name 'X'` in the build log is a failed build.** Declare or import `X`.
+  Other type errors in the log do not fail the build.
 - **A green build is not a working app.** `base`, a missing `<Route>` and a leading-slash
   asset path all build cleanly and fail in the browser.
 - **The build is per branch.** An app on `feat2` reads `feat2` only if you pass `branch`.
