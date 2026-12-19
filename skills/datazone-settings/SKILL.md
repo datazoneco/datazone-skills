@@ -1,6 +1,6 @@
 ---
 name: datazone-settings
-description: Use when administering a Datazone organisation over the API or Settings — users, invites, roles, project roles, policies, permissions, API keys, notification channels, audit and export logs, quotas, usage analytics, or chat apps (Orion Prime in Slack). Triggers on "create a policy", "tag a policy", "connect Slack", "chat apps", "Orion Prime channels", "project maintainer", "email channel", "SMTP relay", "who exported", "export log", "give X read access to project Y", "invite a user", "assign a role", "who has access", "API key scopes", "audit log", "who called the API", "token usage last month", "DCU / compute usage", "storage usage", "query usage", "how much did we use", a 403 with `required_action`, or "Permission denied" on a settings call.
+description: Use when administering a Datazone organisation over the API or Settings — users, invites, roles, project roles, policies, permissions, API keys, notification channels, audit and export logs, quotas, usage analytics, or chat apps (Orion Prime in Slack). Triggers on "create a policy", "connect Slack", "chat apps", "Orion Prime channels", "project maintainer", "email channel", "SMTP relay", "who exported", "export log", "give X read access to project Y", "invite a user", "assign a role", "who has access", "API key scopes", "audit log", "who called the API", "token usage last month", "DCU / compute usage", "storage usage", "query usage", "how much did we use", a 403 with `required_action`, or "Permission denied" on a settings call.
 ---
 
 # Datazone Settings and Administration
@@ -123,16 +123,6 @@ Readers for the merge are `GET /role/get-assigned-policies/{role_id}`,
 `GET /role/get-assigned-users/{role_id}` (paged) and `GET /role/get-assigned-roles/{user_id}`.
 `GET /role/get-access-map` returns every user, role and policy, with how they're linked, in
 one call. Use it for "who has access to X" questions.
-
-**Policy tags.** Policies take organisation tags (`GET /tag/list`), like datasets and agents:
-
-```bash
-POST /policy/create  {..., "tags": ["<tag_id>"]}
-PUT  /policy/update/{id}  {..., "tags": []}         # [] clears; leave tags out to keep them
-GET  /policy/list?filters=[tags.$id][$all][0]:<tag_id>
-```
-
-Built-in policies are read-only and can't be tagged.
 
 Can't describe the access precisely? `POST /orion/policy-proposal` with
 `{"prompt": "Give the Analysts role read-only access to the Marketing project"}` returns
