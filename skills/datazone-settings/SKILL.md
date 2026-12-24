@@ -1,6 +1,6 @@
 ---
 name: datazone-settings
-description: Use when administering a Datazone organisation over the API or Settings — users, invites, roles, project roles, policies, permissions, API keys, notification channels, audit and export logs, quotas, or usage analytics. Triggers on "create a policy", "project maintainer", "email channel", "SMTP relay", "who exported", "export log", "give X read access to project Y", "invite a user", "assign a role", "who has access", "API key scopes", "audit log", "who called the API", "token usage last month", "DCU / compute usage", "storage usage", "query usage", "how much did we use", a 403 with `required_action`, or "Permission denied" on a settings call.
+description: Use when administering a Datazone organisation over the API or Settings — users, invites, roles, project roles, policies, permissions, API keys, notification channels, audit and export logs, quotas, usage analytics, or chat apps (Orion Prime in Slack). Triggers on "create a policy", "connect Slack", "chat apps", "Orion Prime channels", "project maintainer", "email channel", "SMTP relay", "who exported", "export log", "give X read access to project Y", "invite a user", "assign a role", "who has access", "API key scopes", "audit log", "who called the API", "token usage last month", "DCU / compute usage", "storage usage", "query usage", "how much did we use", a 403 with `required_action`, or "Permission denied" on a settings call.
 ---
 
 # Datazone Settings and Administration
@@ -228,6 +228,32 @@ DELETE /notification-channel/delete/{id}   # also deletes the reports that use i
   relay that accepts mail without a login: any username and password you send are
   dropped.
 - `smtp_port` defaults to `587`, `use_tls` to `true`.
+
+### Chat apps (Orion Prime in Slack)
+
+Org admins (`organisation:manage`) connect Slack so people can ask Orion Prime there.
+Orion Prime answers each Slack user as their **linked Datazone user**, with that user's access.
+
+```bash
+GET    /chat-integration/connection-status          # {"connected": true} once linked to Dispatch
+POST   /chat-integration/connect  {"tool": "SLACK"} # → {"url": ...}; open it in the admin's browser
+GET    /chat-integration/list                       # connected workspaces, no tokens
+GET    /chat-integration/list-channels/{id}         # channels the app can answer in
+POST   /chat-integration/update-channels/{id}  {"channels": ["#sales", "C0123"]}   # replaces the list
+PUT    /chat-integration/update/{id}  {"parameters": {"tool": "SLACK", "match_by_email": false}}
+DELETE /chat-integration/delete/{id}                # disconnects this organisation only
+```
+
+- The app answers in **no channel** until `update-channels` picks one. A channel belongs to
+  one organisation; claiming a taken one fails.
+- Direct messages are answered only when the workspace has exactly one organisation.
+- `match_by_email` (default `true`) links a Slack user whose email matches a Datazone member.
+  Everyone else gets a private **Connect account** button.
+- A user's own links: `GET /chat-integration-account-link/list`,
+  `DELETE /chat-integration-account-link/delete/{id}`. No admin view of other users' links.
+- A workspace already connected to another organisation is not moved: managers get a
+  `CHAT_WORKSPACE_TAKEN` notification.
+- Orion Prime must be on (**Settings > AI > Orion Prime**) and the user needs `orion:read`.
 
 ### Export delivery
 

@@ -113,7 +113,7 @@ deploy with `Input.__init__() got an unexpected keyword argument 'output_name'`.
 positional form is the only one both sides accept.
 
 **The referenced transform must be defined earlier in the file.** A forward reference
-fails the deploy with `name 'clean_orders' is not defined`.
+fails the deploy with `Unsupported expression in a @transform decorator` (`expression: clean_orders`).
 
 **Both transforms must use the same `engine`.** A pandas transform reading a PySpark
 transform fails with `Engine mismatch.` Datasets can be read by either engine.
@@ -258,35 +258,43 @@ pipelines:
 
 `datazone execution upstreams <execution_id>` lists the child runs.
 
-## The deploy-time trap: decorator arguments are evaluated in isolation
+## The deploy-time trap: decorators are parsed, not run
 
-Datazone does not import your file at deploy. It parses it, then evaluates **each
-decorated function on its own** in a namespace containing only `transform`, `Input`,
-`Output`, and `Dataset`, plus the transforms defined above it.
+Datazone does not import your file at deploy. It parses each `@transform` decorator and
+reads its arguments **without running any code**. A decorator argument may only be:
 
-This means **module-level names are invisible inside decorator arguments**:
+| Allowed | Example |
+| --- | --- |
+| Literals: str, number, bool, `None` | `"orders"`, `720`, `True` |
+| Lists, tuples, dicts of allowed values | `{"df": Input(...)}` |
+| Arithmetic on numbers: `+ - * / // %`, sign | `12 * 60`, `-1` |
+| `Input`, `Output`, `Dataset` calls, keyword args only after positionals | `Input(Dataset(alias="orders"))` |
+| Transforms defined above it | `Input(clean_orders)` |
+
+Everything else is rejected, so **module-level names are invisible inside decorator arguments**:
 
 ```python
 FRESHNESS = 720
 
 @transform(
     input_mapping={"df": Input(Dataset(alias="orders", freshness_duration=FRESHNESS))},
-)                                     # ← name 'FRESHNESS' is not defined
+)                                     # ← rejected: FRESHNESS is a name, not a literal
 def t(df):
     ...
 ```
 
-Use literals in decorator arguments (`12 * 60` is fine). Constants, helper functions,
-config lookups and imported values all fail. Inside the function *body* they are fine —
-the body only runs at run time, where the whole module loads normally, and the project
-root is on `sys.path`.
+Constants, helper functions, config lookups, imported values, f-strings, string
+concatenation and `**kwargs` all fail with `Unsupported expression in a @transform
+decorator. Only literals, arithmetic on numbers, Input, Dataset, Output and transforms
+defined above it can be used.`, with the `expression` and `line` in `detail`. Inside the function *body* they are fine: the body only runs
+at run time, where the whole module loads normally, and the project root is on `sys.path`.
 
 ## Gotchas
 
 - **`input_mapping` keys must equal parameter names.** A mismatch fails at run time.
 - **Named outputs are passed positionally:** `Input(t, "name")`.
 - **Referenced transforms must appear above the reference.** No forward references.
-- **Only literals in decorator arguments.** See above.
+- **Only literals and number arithmetic in decorator arguments.** See above.
 - **Input datasets must exist before the deploy** that reads them.
 - **No `materialized=True`, no dataset.** `dataset=` alone writes nothing.
 - **Unaliased outputs get random table names.** Alias every dataset you share.
@@ -316,8 +324,9 @@ datazone execution run --pipeline-id <id>          # starts and tails the log
 ```
 
 Deploy steps run in order: `CONFIG_FILE_CHECK`, `FETCHED_CODE`, `VALIDATE_SYNTAX`,
-`PIPELINE_CHECK`, `LOAD_PROJECT_ENTITIES`. A `NameError` in `PIPELINE_CHECK` almost
-always means a non-literal in a decorator argument; that error carries no file path.
+`PIPELINE_CHECK`, `LOAD_PROJECT_ENTITIES`. `Unsupported expression in a @transform decorator`
+in `PIPELINE_CHECK` means a decorator argument that is not allowed (see the deploy-time
+trap above). Its `detail` gives the `expression` and its `line`, but not the file.
 
 For failed runs, execution logs, upstream runs and the Spark profile, see
 `references/debugging.md`.
