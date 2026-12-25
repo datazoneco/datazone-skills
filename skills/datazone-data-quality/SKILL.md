@@ -115,6 +115,25 @@ tables. On an empty dataset a percent rule ends as `no_data`.
 - No default threshold. Without `failure` the rule ends as `not_evaluated`.
 - Return `rows_scanned` and `failed_rows` too if scoring formulas use them. They count as 0 when missing.
 
+### Value ranges
+
+**Do not write `range_check`, and do not use the Value Range library template.** A ruleset file has
+no field for a minimum and a maximum, so an inline `range_check` passes validation and ends as
+`error`. The template compares the percentage of bad rows with its 0 to 100000 limits, so it
+always passes. Return the rows outside the range instead:
+
+```yaml
+  - alias: amount_in_range
+    name: Amount is between 0 and 100000
+    severity: medium
+    check:
+      type: custom_query
+      measure: row_count
+      sql: SELECT * FROM orders WHERE amount < 0 OR amount > 100000
+```
+
+Rows where the column is null are not returned. Add a `missing_percent` rule if it must be filled.
+
 ## What validation rejects
 
 | Message | Fix |
@@ -144,7 +163,7 @@ For `row_count`, select the columns that explain the problem (or `*`), not only 
 | Symptom | Likely cause |
 |---|---|
 | Push changed nothing | The YAML did not validate, the file is not under `rulesets/`, or `entity_alias` is unknown |
-| `error` | The SQL failed, `sql` is missing, or the query does not return `measure_column` |
+| `error` | The SQL failed, `sql` is missing, the query does not return `measure_column`, or the rule is a `range_check` |
 | `not_evaluated` | No `failure` threshold |
 | `no_data` | The metric is null, for example a percent rule on an empty dataset, or no `metric_value` column |
 | `row_count` rule always has metric 1 | The SQL returns `count()` instead of the bad rows |
