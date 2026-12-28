@@ -1,0 +1,304 @@
+/* The standard Datazone studio app stylesheet. Copy as src/index.css.
+   Tailwind 4 is configured here: there is no tailwind.config.js and no content list. */
+@import "tailwindcss";
+
+/* Enter / exit animations of every overlay (dialog, popover, select, tooltip, dropdown-menu). */
+@import "tw-animate-css";
+
+/* Self-hosted fonts: no request to a font CDN. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/roboto-mono";
+
+/* Dark tokens apply under a `dark` class on <html>, set by lib/theme.ts (light / dark / system). */
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------- 1. base: stock shadcn new-york, neutral.
+   Do not change these values. Components in src/components/ui read only these. */
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* ---------------------------------------------------------------- 2. semantic tokens, the same in every app.
+   Each has one meaning (see SKILL.md "Colour"). */
+:root {
+  /* status */
+  --success: oklch(0.627 0.17 149.2);
+  --warning: oklch(0.769 0.165 70.08);
+  /* small text in the warning colour: the fill is too light on white */
+  --warning-foreground: oklch(0.5 0.12 65);
+  --info: oklch(0.6 0.118 240);
+
+  /* Orion (AI) and nothing else. Not chart-2: dark chart-2 equals dark success. */
+  --ai: oklch(0.6 0.118 184.704);
+  --ai-foreground: oklch(0.437 0.078 188.216);
+
+  /* severity of a finding, always with icon + label */
+  --sev-critical: oklch(0.577 0.215 27);
+  --sev-high: oklch(0.646 0.18 50);
+  --sev-medium: oklch(0.58 0.15 255);
+  --sev-low: oklch(0.65 0.02 257);
+
+  /* chart marks: main series, comparison series, increase, decrease, reference, grid */
+  --viz-1: #3b6fd4;
+  --viz-2: #b8457e;
+  --viz-up: #1a9480;
+  --viz-down: #d0691f;
+  --viz-ref: oklch(0.74 0.025 257);
+  --viz-grid: oklch(0.93 0 0);
+
+  /* editable grids: edited-not-saved cell, its left edge, calculated read-only cell */
+  --dirty: oklch(0.962 0.059 95.617);
+  --dirty-border: oklch(0.769 0.165 70.08);
+  --calc: oklch(0.985 0.002 247.839);
+}
+
+.dark {
+  --success: oklch(0.696 0.17 162.48);
+  --warning: oklch(0.795 0.184 86.047);
+  --warning-foreground: oklch(0.795 0.184 86.047);
+  --info: oklch(0.707 0.12 240);
+
+  --ai: oklch(0.704 0.14 182.503);
+  --ai-foreground: oklch(0.855 0.12 180.58);
+
+  --sev-critical: oklch(0.68 0.19 25);
+  --sev-high: oklch(0.74 0.16 60);
+  --sev-medium: oklch(0.7 0.13 255);
+  --sev-low: oklch(0.6 0.02 257);
+
+  --viz-1: #5b8be4;
+  --viz-2: #d0689c;
+  --viz-up: #2aa890;
+  --viz-down: #e07f3a;
+  --viz-ref: oklch(0.52 0.03 257);
+  --viz-grid: oklch(1 0 0 / 10%);
+
+  --dirty: oklch(0.38 0.08 80);
+  --dirty-border: oklch(0.795 0.184 86.047);
+  --calc: oklch(0.235 0 0);
+}
+
+/* What turns a token into a utility class: --color-muted is what makes `bg-muted` exist.
+   A colour added above needs a line here too. */
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-ai: var(--ai);
+  --color-ai-foreground: var(--ai-foreground);
+  --color-sev-critical: var(--sev-critical);
+  --color-sev-high: var(--sev-high);
+  --color-sev-medium: var(--sev-medium);
+  --color-sev-low: var(--sev-low);
+  --color-viz-1: var(--viz-1);
+  --color-viz-2: var(--viz-2);
+  --color-viz-up: var(--viz-up);
+  --color-viz-down: var(--viz-down);
+  --color-viz-ref: var(--viz-ref);
+  --color-viz-grid: var(--viz-grid);
+  --color-dirty: var(--dirty);
+  --color-dirty-border: var(--dirty-border);
+  --color-calc: var(--calc);
+}
+
+@layer base {
+  /* Reserve the page scrollbar so short and long pages keep the same x-position. */
+  html {
+    scrollbar-gutter: stable;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* Numbers line up: tables, dates and anything marked .num get tabular figures. */
+  table,
+  time,
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Grid items may shrink below their content, so a wide table scrolls inside its card instead of widening the page. */
+  .grid > * {
+    min-width: 0;
+  }
+  /* A visible keyboard focus on plain links and rows that are links. */
+  a:focus-visible,
+  [role="link"]:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* ---------------------------------------------------------------- 3. Handsontable in the app's skin.
+   Keep this block only when the app has an editable grid (references/patterns.md "Editable grid").
+   The theme stylesheet is lazy-loaded after this file, so the rules use :root to win on specificity. */
+:root .ht-theme-main,
+:root .ht-theme-main-dark {
+  --ht-font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --ht-font-size: 13px;
+  --ht-font-size-small: 12px;
+  --ht-line-height: 20px;
+  --ht-foreground-color: var(--foreground);
+  --ht-foreground-secondary-color: var(--muted-foreground);
+  --ht-background-color: var(--card);
+  --ht-background-secondary-color: var(--muted);
+  --ht-border-color: var(--border);
+  --ht-accent-color: var(--viz-1);
+  --ht-cell-horizontal-border-color: var(--border);
+  --ht-cell-vertical-border-color: var(--border);
+  --ht-cell-read-only-background-color: var(--card);
+  --ht-cell-editor-background-color: var(--card);
+  --ht-cell-editor-foreground-color: var(--foreground);
+  --ht-cell-editor-border-color: var(--viz-1);
+  --ht-cell-selection-border-color: var(--viz-1);
+  --ht-cell-selection-background-color: var(--viz-1);
+  --ht-cell-error-background-color: color-mix(in oklab, var(--destructive) 12%, var(--card));
+  --ht-header-background-color: var(--muted);
+  --ht-header-foreground-color: var(--foreground);
+  --ht-header-row-background-color: var(--muted);
+  --ht-header-row-foreground-color: var(--foreground);
+  --ht-header-font-weight: 500;
+  --ht-header-active-background-color: var(--viz-1);
+  --ht-header-active-foreground-color: var(--primary-foreground);
+  --ht-header-highlighted-background-color: var(--accent);
+  --ht-header-highlighted-foreground-color: var(--foreground);
+  --ht-header-row-highlighted-background-color: var(--accent);
+  --ht-header-row-highlighted-foreground-color: var(--foreground);
+  --ht-menu-border-color: var(--border);
+  --ht-input-background-color: var(--card);
+  --ht-input-border-color: var(--input);
+  --ht-input-foreground-color: var(--foreground);
+  --ht-input-focus-border-color: var(--ring);
+}
+:root .dz-grid .handsontable td {
+  font-variant-numeric: tabular-nums;
+}
+/* calculated / key cells that are read-only in an editable grid.
+   !important: Handsontable paints every read-only cell with its own !important colours. */
+:root .dz-grid .handsontable td.dz-calc {
+  background-color: var(--calc) !important;
+  color: var(--muted-foreground) !important;
+}
+/* edited, not yet saved */
+:root .dz-grid .handsontable td.dz-dirty {
+  background-color: var(--dirty) !important;
+  box-shadow: inset 2px 0 0 var(--dirty-border);
+}
+/* pinned totals row */
+:root .dz-grid .handsontable td.dz-total {
+  background-color: var(--muted);
+  font-weight: 600;
+  color: var(--foreground);
+}
+:root .dz-grid .handsontable .ht_clone_bottom td.dz-total {
+  border-top: 2px solid var(--border);
+}

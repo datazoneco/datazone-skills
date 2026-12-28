@@ -1,6 +1,6 @@
 # Studio app API reference
 
-Load this when writing the data layer of a studio app. The rules are in `SKILL.md`.
+Load this when writing the data layer of a studio app. The rules are in `build.md`.
 
 ## `@/lib/datazone`
 
@@ -42,8 +42,8 @@ class DatazoneApiError extends Error    // any other non-2xx; has .status and th
 
 `apiFetch` sets `Content-Type: application/json` when there is a body, and returns `undefined`
 for `204`. For the error message it reads only a string `detail`; Datazone's own errors are
-`{message, detail: {…}, error_class}`, so as scaffolded the message is the whole JSON body.
-Add the `message` branch to `readError` (`SKILL.md` shows it) before showing errors to users. `callEndpoint` repeats
+`{message, detail: {…}, error_class}`, so in an app without the kit the message is the whole JSON body.
+Add the `message` branch to `readError` (`build.md` shows it; apps with the kit have it) before showing errors to users. `callEndpoint` repeats
 array values as query parameters, but **the endpoint route keeps only the last one**. Send
 a list as one comma-separated string, and split it in the endpoint's SQL
 (`splitByChar`; see `datazone-endpoint`).
@@ -87,7 +87,7 @@ Keep the id lookup and the calls in one place so `branch` and the paths are writ
 and have components call this rather than `apiFetch` directly.
 
 ```ts
-// src/lib/orders.ts — a fuller, tested version is assets/src/lib/orders.ts
+// src/lib/orders.ts — a fuller, tested version is examples/src/lib/orders.ts
 import { apiFetch, branch, branchQuery, projectId } from "@/lib/datazone"
 
 export type Order = {
@@ -165,49 +165,14 @@ fetching each child by key in a loop.
 
 ## Using it in a page
 
+`useAsync` (`lib/data.ts`) gives loading, error and data; `Panel` shows them. See `pages.md` for the page itself.
+
 ```tsx
-import { useEffect, useState } from "react"
-
-import { AppLayout } from "@/components/app-layout"
-import { DatazoneAuthError } from "@/lib/datazone"
-import { Order, listOrders } from "@/lib/orders"
-
-export function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([])
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    listOrders()
-      .then((page) => setOrders(page.items))
-      .catch((problem) =>
-        setError(
-          problem instanceof DatazoneAuthError
-            ? problem.message
-            : `Could not load orders: ${problem.message}`,
-        ),
-      )
-  }, [])
-
-  return (
-    <AppLayout title="Orders">
-      {error && <p className="text-sm text-destructive">{error}</p>}
-      <ul className="divide-y">
-        {orders.map((order) => (
-          <li key={order._key} className="flex justify-between py-2 text-sm">
-            <span className="font-mono">{order.order_no}</span>
-            <span className="text-muted-foreground">{order.status}</span>
-          </li>
-        ))}
-      </ul>
-    </AppLayout>
-  )
-}
+const { data, loading, error, reload } = useAsync(() => listOrders(page), [page])
+<Panel title={t("orders.title")} loading={loading && !data} error={error} onRetry={reload}>…</Panel>
 ```
 
-`key={order._key}` is the one place the key belongs in the UI — never render it as text.
-
-Remember the route: this page does nothing until `App.tsx` has
-`<Route path="/orders" element={<OrdersPage />} />`.
+The history route returns an array of versions, each with `_version`; the kit's `instanceHistory` sorts it.
 
 ## Datasets and endpoints
 
@@ -270,7 +235,7 @@ deployment's query row limit (500 on dev).
 **Query endpoint results are cached for an hour** per user and rendered query. An endpoint
 that reads a view returns the old rows after a refresh, until the cache expires. Either
 read freshly prepared data with `executeQuery`, which is not cached, or give the endpoint a
-`synced_at` filter that it renders into a SQL comment, and pass the view's `last_sync_at`.
+`synced_at` filter that it renders into a SQL comment, and pass `Date.parse(last_sync_at)`: digits only.
 `datazone-endpoint` shows the template.
 
 ### Resolving slugs
@@ -279,30 +244,7 @@ A slug is random **and belongs to one branch**: the same endpoint on `main` and 
 `feat` has two slugs. Resolve it by name on the app's branch, once per session. Do not
 paste in the slug you saw in the UI.
 
-```ts
-// src/lib/resources.ts
-import { apiFetch, branch, branchQuery, projectId } from "@/lib/datazone"
-
-type EndpointItem = { name: string; definition: { slug: string } }
-
-const slugs = new Map<string, Promise<string>>()
-
-/** The slug of the endpoint with this name, on the branch this bundle was built from. */
-export function endpointSlug(name: string): Promise<string> {
-  let slug = slugs.get(name)
-  if (!slug) {
-    slug = apiFetch<{ items: EndpointItem[] }>(
-      `/endpoint/list?${branchQuery({ name, "project.$id": projectId })}`,
-    ).then((response) => {
-      const endpoint = response.items[0]
-      if (!endpoint) throw new Error(`Endpoint "${name}" is not deployed on ${branch}`)
-      return endpoint.definition.slug
-    })
-    slugs.set(name, slug)
-  }
-  return slug
-}
-```
+The kit's `lib/resources.ts` does this: put the name in `ENDPOINTS` (or `OBJECTS`) and call `ep("key", …)`.
 
 A list item has no top-level `slug`; the served one is `definition.slug`.
 
@@ -311,7 +253,7 @@ A list item has no top-level `slug`; the served one is `definition.slug`.
 ```python
 # actions/budget_summary.py — registered under `actions:` in config.yml
 @action
-def budget_summary(year: str, department: str) -> list[dict]:
+def budget_summary(year: str, department: str, synced_at: str = "") -> list[dict]:   # act() always sends synced_at
     year = int(year)   # endpoint parameters arrive as strings
     ...
     return [{"department": department, "planned": planned, "actual": actual}]
@@ -327,8 +269,8 @@ endpoint:
 ```
 
 ```ts
-const slug = await endpointSlug("Budget Summary")
-const { records } = await callEndpoint<BudgetRow>(slug, { year: 2026, department })
+// ENDPOINTS = { budget: "Budget Summary", … } in lib/resources.ts
+const row = await act<BudgetRow>("budget", { year: 2026, department })   // the first record
 ```
 
 Every parameter reaches the action as a string, whatever its type hint, so `int()` and

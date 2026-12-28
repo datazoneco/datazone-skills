@@ -221,17 +221,20 @@ The call is `GET` only, and a success is always `{"records": [...]}`. Errors are
 **Query results are cached for one hour**, per user and per rendered query. A second call
 with the same filters returns the first answer even if the underlying data changed, for
 example after a view refresh or a pipeline run. When a caller needs fresh data, give it a
-filter that changes the rendered SQL, such as the source's `last_sync_at`, placed in a
+filter that changes the rendered SQL, such as the source's `last_sync_at` as a number, placed in a
 comment:
 
 ```yaml
     query: |
       SELECT … FROM budget_plan
-      {% if synced_at %}/* {{ synced_at | replace("*/", "") }} */{% endif %}
+      {% if synced_at %}/* {{ synced_at | int }} */{% endif %}
     filters:
       - name: synced_at
-        type: string
+        type: integer
 ```
+
+Send a number, such as a timestamp in milliseconds. Do not accept free text and strip `*/` from it: removing it from
+`**//` leaves `*/`, and the caller is out of the comment.
 
 During development, use `datazone endpoint playground <endpoint_id> --filter k=v`, which
 is never cached.
@@ -291,6 +294,9 @@ Every validation error, and what deploys fine but fails at call time:
 - **`page`, `page_size` and `sort_by` do nothing.** Page and sort in the SQL. `page=0`
   returns a 500, not a 400.
 - **A repeated parameter keeps its last value.** Pass lists comma-separated.
+- **Do not alias an aggregate with its column's name** (`sum(amount) AS amount`): later uses of `amount` mean the sum, and the
+  query fails or changes meaning.
+- **`NOT IN (SELECT …)` on a nullable column inside a CTE can return nothing.** Use `LEFT ANTI JOIN`.
 - **Query results are cached for an hour** per user and rendered query, so they can be stale
   right after the data changes.
 - **Filter names shorter than 3 characters fail validation.** `id` is rejected; `key` is
