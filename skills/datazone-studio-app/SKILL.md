@@ -29,7 +29,7 @@ people only need to look at numbers, build an Intelligent App (`datazone-intelli
 | Review or migrate an existing app | `references/design.md` → `references/migration.md` |
 | Blank page, 404, failed build, old or wrong data, running locally | `references/debugging.md` |
 
-A small fix in an existing app needs only the row it belongs to. `patterns.md` is long; search for the heading and read that part:
+A small fix, or one page added to an app, needs only the rows it belongs to; an app without the kit gets the kit first. `patterns.md` is long; search for the heading and read that part:
 
 | Building | `patterns.md` heading |
 |---|---|

@@ -12,11 +12,14 @@ git status --short
 
 - **Always run `git status` afterwards.** When a file exists with other content, the command asks before overwriting. With
   `</dev/null` it stops there: it can exit with 0 and no file written. Without it, it waits forever.
-- `npm_config_save_exact` keeps the versions exact; without it `package.json` gets `^` ranges.
+- **Nothing written, because the app changed a shared file?** Commit, run the command again with `--overwrite`, then restore the
+  app's version of that file: `git diff --stat`, and `git checkout -- <file>` for each file that should stay the app's own.
+- `npm_config_save_exact` keeps the versions exact; without it `package.json` gets `^` ranges. `starter` does not need it:
+  it brings the whole `package.json`, and an `.npmrc` with the same setting.
 - **It needs a shell with npm and access to GitHub.** Orion runs it in its sandbox with `run_command`; the files it writes go
   back to the workspace. Prefer it to tools that return a component's source for you to write.
-- Find items with `npx -y shadcn@4.24.1 search datazoneco/datazone-skills -q "<word>"`. Append `#<branch or tag>` to an item
-  for another version.
+- Find items with `npx -y shadcn@4.24.1 search datazoneco/datazone-skills -q "<word>"`. For another version, append a branch
+  or tag and quote it: `'datazoneco/datazone-skills/kpi-card#my-branch'`.
 
 ## Which command
 

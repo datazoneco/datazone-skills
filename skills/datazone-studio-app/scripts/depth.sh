@@ -23,7 +23,7 @@ check "a write is confirmed to the user"    'has "toast\.(success|promise)"' "to
 echo "Orion"
 check "Orion panel in the shell"            'has "<OrionPanel"' "OrionPanel (kit)"
 check "Orion text or an Ask button on a page" 'in_app "<OrionCard|<AskOrion"' "OrionCard on the overview and the detail page"
-check "instructions for the agent"          '[ -s "$REPO/orion-instructions.md" ] && ! grep -q "Describe what this project does" "$REPO/orion-instructions.md"' "orion-instructions.md still holds the template"
+check "instructions for the agent"          '[ -s "$REPO/orion-instructions.md" ] && ! grep -q "Describe what this project does" "$REPO/orion-instructions.md"' "orion-instructions.md is missing or still holds the template"
 echo "Reading"
 check "KPIs explain themselves"            '[ "$(count "<Kpi(Card|Tile)")" -le "$(count "help=[{\"]")" ] && in_app "<Kpi(Card|Tile)"' "help on every KpiCard"
 check "KPIs lead to the list behind them"   'in_app "toLabel="' "to + toLabel on KpiCard"

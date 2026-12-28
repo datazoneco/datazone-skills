@@ -31,7 +31,7 @@ Build pages from `pages.md`; take recipes (filters, tables, forms, charts, grids
 7. **Orion assists; it does not decide.** It reads and explains, is always teal with `Sparkles`, and never changes data.
 8. **The users' language, formatted exactly,** through `lib/format.ts` and the dictionary. The kit ships English and Turkish: set
    `DEFAULT_LANG`, and fill both, because the language switch is in the header. If the users need only one, remove `LangToggle` from
-   the shell. For another language, add it to `lib/lang.ts`, `format.ts` and the dictionaries.
+   the shell; the dictionary type and its test still ask for both texts, so repeat the same text in the other. For another language, add it to `lib/lang.ts`, `format.ts` and the dictionaries.
 9. **Codes are mono, names are prose; amounts are never mono.** `1000 · Sample Ltd` via `EntityTag`.
 
 ## The standard: one answer per need
@@ -73,7 +73,7 @@ A page is finished when every slot is filled. If an app has no use for one, say 
 | Page | Required slots |
 |---|---|
 | Overview | the answer sentence with `ValueChip`s · `KpiRow` (each with `help`, `hint`, `to`) · `OrionCard` brief (above or below the KPIs) · "needs attention": the top items, linking to their pages · 2–4 panels that each answer a question |
-| List | count · search · `MultiFilter`s and sort in the URL · whole-row link · `Pager` · filtered empty state · export |
+| List | count · search · `MultiFilter`s and sort in the URL · whole-row link (when records have a page) · `Pager` · filtered empty state · export |
 | Detail (own URL) | headline sentence · status and severity · fact row (amount, count, due, owner) · `OrionCard` · evidence with **expected and actual** · how it was calculated · decision form · history |
 | Settings | what each value does · when it takes effect · who changed it last · `SaveBar` |
 | Guide | one section per screen · how the numbers are calculated · data sources |
