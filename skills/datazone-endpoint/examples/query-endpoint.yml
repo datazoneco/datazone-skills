@@ -1,4 +1,4 @@
-# Query endpoint: quoted and escaped strings, a comma-separated list, numbers through
+# Query endpoint: quoted strings (Datazone escapes the value), a comma-separated list, numbers through
 # `| float` / `| int`, optional clauses behind `{% if %}`, and paging inside the SQL.
 #
 # Reads a materialized dataset with columns
@@ -26,11 +26,12 @@
 #      "customer_name": "Acme GmbH", "amount": 60.0}]}
 #
 # What the other inputs do:
-#   min_amount=abc          -> `| float` renders 0.0, so the clause keeps every row
-#   region=EU' OR '1'='1    -> escaped, compared as one string: {"records": []}
-#   region omitted, or XX   -> {"records": []}; `optional: false` and `possible_values`
-#                              are not enforced at call time
+#   min_amount=abc          -> 400 "Endpoint filter value does not match the filter's type."
+#   region=XX, or EU' OR '1'='1 -> 400: not one of possible_values
+#   customers=x' OR '1'='1  -> escaped, compared as text: {"records": []}
+#   region omitted          -> 400 "A required endpoint filter is missing."
 #   foo=1                   -> 400 "Filter 'foo' not found in endpoint definition."
+# Before Datazone 1.8.3 none of this was checked or escaped: see SKILL.md.
 endpoint:
   name: Orders By Region
   type: query
@@ -38,12 +39,12 @@ endpoint:
     query: |
       SELECT order_id, order_date, region, customer_name, amount
       FROM orders_7d8caa
-      WHERE region = '{{ region | replace("\\", "\\\\") | replace("'", "\\'") }}'
+      WHERE region = '{{ region }}'
       {% if customers %}
-        AND has(splitByChar(',', '{{ customers | replace("\\", "\\\\") | replace("'", "\\'") }}'), customer_name)
+        AND has(splitByChar(',', '{{ customers }}'), customer_name)
       {% endif %}
       {% if min_amount %}AND amount >= {{ min_amount | float }}{% endif %}
-      {% if since %}AND order_date >= toDate('{{ since | replace("\\", "\\\\") | replace("'", "\\'") }}'){% endif %}
+      {% if since %}AND order_date >= toDate('{{ since }}'){% endif %}
       ORDER BY order_date, order_id
       LIMIT {{ (limit_rows or 50) | int }} OFFSET {{ (offset_rows or 0) | int }}
     filters:

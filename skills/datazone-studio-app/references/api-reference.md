@@ -1,10 +1,10 @@
 # Studio app API reference
 
-Load this when writing the data layer of a studio app. The rules are in `SKILL.md`.
+Load this when writing the data layer of a studio app. The rules are in `build.md`.
 
 ## `@/lib/datazone`
 
-Vendored in the scaffold at `src/lib/datazone.ts` and editable. Every call is same-origin,
+Vendored in every app at `src/lib/datazone.ts` and editable. Every call is same-origin,
 relative, and sends the Datazone session cookie — that cookie is the whole authentication
 mechanism, so an absolute URL or an added `Authorization` header makes the request
 anonymous.
@@ -42,8 +42,8 @@ class DatazoneApiError extends Error    // any other non-2xx; has .status and th
 
 `apiFetch` sets `Content-Type: application/json` when there is a body, and returns `undefined`
 for `204`. For the error message it reads only a string `detail`; Datazone's own errors are
-`{message, detail: {…}, error_class}`, so as scaffolded the message is the whole JSON body.
-Add the `message` branch to `readError` (`SKILL.md` shows it) before showing errors to users. `callEndpoint` repeats
+`{message, detail: {…}, error_class}`, so in an app without the kit the message is the whole JSON body.
+Add the `message` branch to `readError` (`build.md` shows it; apps with the kit have it) before showing errors to users. `callEndpoint` repeats
 array values as query parameters, but **the endpoint route keeps only the last one**. Send
 a list as one comma-separated string, and split it in the endpoint's SQL
 (`splitByChar`; see `datazone-endpoint`).
@@ -87,7 +87,7 @@ Keep the id lookup and the calls in one place so `branch` and the paths are writ
 and have components call this rather than `apiFetch` directly.
 
 ```ts
-// src/lib/orders.ts — a fuller, tested version is assets/src/lib/orders.ts
+// src/lib/orders.ts — a fuller, tested version is examples/src/lib/orders.ts
 import { apiFetch, branch, branchQuery, projectId } from "@/lib/datazone"
 
 export type Order = {
@@ -165,49 +165,14 @@ fetching each child by key in a loop.
 
 ## Using it in a page
 
+`useAsync` (`lib/data.ts`) gives loading, error and data; `Panel` shows them. See `pages.md` for the page itself.
+
 ```tsx
-import { useEffect, useState } from "react"
-
-import { AppLayout } from "@/components/app-layout"
-import { DatazoneAuthError } from "@/lib/datazone"
-import { Order, listOrders } from "@/lib/orders"
-
-export function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([])
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    listOrders()
-      .then((page) => setOrders(page.items))
-      .catch((problem) =>
-        setError(
-          problem instanceof DatazoneAuthError
-            ? problem.message
-            : `Could not load orders: ${problem.message}`,
-        ),
-      )
-  }, [])
-
-  return (
-    <AppLayout title="Orders">
-      {error && <p className="text-sm text-destructive">{error}</p>}
-      <ul className="divide-y">
-        {orders.map((order) => (
-          <li key={order._key} className="flex justify-between py-2 text-sm">
-            <span className="font-mono">{order.order_no}</span>
-            <span className="text-muted-foreground">{order.status}</span>
-          </li>
-        ))}
-      </ul>
-    </AppLayout>
-  )
-}
+const { data, loading, error, reload } = useAsync(() => listOrders(page), [page])
+<Panel title={t("orders.title")} loading={loading && !data} error={error} onRetry={reload}>…</Panel>
 ```
 
-`key={order._key}` is the one place the key belongs in the UI — never render it as text.
-
-Remember the route: this page does nothing until `App.tsx` has
-`<Route path="/orders" element={<OrdersPage />} />`.
+The history route returns an array of versions, each with `_version`; the kit's `instanceHistory` sorts it.
 
 ## Datasets and endpoints
 
@@ -227,7 +192,7 @@ const columns = execution.data_schema ?? []   // [{ name: "region", type: "Strin
 
 // A published endpoint — the query lives server-side, so the app ships no SQL.
 // endpointSlug is in src/lib/resources.ts (below). Paging and lists are the endpoint's own
-// filters: page_size is ignored, and a repeated parameter keeps only its last value.
+// filters here, and a repeated parameter keeps only its last value.
 const { records } = await callEndpoint<{ day: string; revenue: number }>(await endpointSlug("Daily Revenue"), {
   regions: ["EU", "UK"].join(","),
   limit_rows: 50,
@@ -236,9 +201,8 @@ const { records } = await callEndpoint<{ day: string; revenue: number }>(await e
 ```
 
 Prefer an endpoint over `executeQuery` for any query the app depends on: the SQL stays
-server-side. The filters are **not** bound parameters: the query is a Jinja2 template and
-values are pasted in as-is, so quote and escape strings in the template itself. See
-`datazone-endpoint`.
+server-side. The query is a Jinja2 template: put string filters in single quotes and Datazone
+escapes the value (from 1.8.3). See `datazone-endpoint`.
 
 ```yaml
 # endpoints/sales-by-category.yml
@@ -249,7 +213,7 @@ endpoint:
     query: |
       SELECT category, sum(amount) AS revenue
       FROM sales_a1b2c3
-      WHERE country = '{{ country | replace("\\", "\\\\") | replace("'", "\\'") }}'
+      WHERE country = '{{ country }}'
       {% if min_quantity %}AND quantity >= {{ min_quantity | int }}{% endif %}
       GROUP BY category
     filters:
@@ -261,16 +225,16 @@ endpoint:
 ```
 
 `FROM` takes the dataset's alias, as in `executeQuery`. `GET /endpoint/{slug}` is the only call — there is no POST variant — and the response is
-always `{records}`, whether the endpoint is a query, an action or a vector search. `page`,
-`page_size` and `sort_by` are accepted but **ignored**, so page and sort in the SQL with
-filters of your own (`limit_rows`, `offset_rows`). Every other parameter must be a declared
+always `{records}`, whether the endpoint is a query, an action or a vector search. Query endpoints also take
+`page`, `page_size` and `sort_by` (from 1.8.3), and a paged answer has `total` and `total_pages` next to `records`. The kit's
+`ep()` returns only the rows: with it, page through `limit_rows` / `offset_rows` filters and `count() OVER ()`. Every other parameter must be a declared
 filter (400 otherwise) or, for an action, an action parameter. Rows are capped at the
-deployment's query row limit (500 on dev).
+deployment's query row limit (500 by default).
 
 **Query endpoint results are cached for an hour** per user and rendered query. An endpoint
 that reads a view returns the old rows after a refresh, until the cache expires. Either
 read freshly prepared data with `executeQuery`, which is not cached, or give the endpoint a
-`synced_at` filter that it renders into a SQL comment, and pass the view's `last_sync_at`.
+`synced_at` filter that it renders into a SQL comment, and pass `Date.parse(last_sync_at)`: digits only.
 `datazone-endpoint` shows the template.
 
 ### Resolving slugs
@@ -279,30 +243,7 @@ A slug is random **and belongs to one branch**: the same endpoint on `main` and 
 `feat` has two slugs. Resolve it by name on the app's branch, once per session. Do not
 paste in the slug you saw in the UI.
 
-```ts
-// src/lib/resources.ts
-import { apiFetch, branch, branchQuery, projectId } from "@/lib/datazone"
-
-type EndpointItem = { name: string; definition: { slug: string } }
-
-const slugs = new Map<string, Promise<string>>()
-
-/** The slug of the endpoint with this name, on the branch this bundle was built from. */
-export function endpointSlug(name: string): Promise<string> {
-  let slug = slugs.get(name)
-  if (!slug) {
-    slug = apiFetch<{ items: EndpointItem[] }>(
-      `/endpoint/list?${branchQuery({ name, "project.$id": projectId })}`,
-    ).then((response) => {
-      const endpoint = response.items[0]
-      if (!endpoint) throw new Error(`Endpoint "${name}" is not deployed on ${branch}`)
-      return endpoint.definition.slug
-    })
-    slugs.set(name, slug)
-  }
-  return slug
-}
-```
+The kit's `lib/resources.ts` does this: put the name in `ENDPOINTS` (or `OBJECTS`) and call `ep("key", …)`.
 
 A list item has no top-level `slug`; the served one is `definition.slug`.
 
@@ -311,8 +252,8 @@ A list item has no top-level `slug`; the served one is `definition.slug`.
 ```python
 # actions/budget_summary.py — registered under `actions:` in config.yml
 @action
-def budget_summary(year: str, department: str) -> list[dict]:
-    year = int(year)   # endpoint parameters arrive as strings
+def budget_summary(year: str, department: str, synced_at: str = "") -> list[dict]:   # act() always sends synced_at
+    year = int(year)   # text before Datazone 1.8.7
     ...
     return [{"department": department, "planned": planned, "actual": actual}]
 ```
@@ -327,13 +268,12 @@ endpoint:
 ```
 
 ```ts
-const slug = await endpointSlug("Budget Summary")
-const { records } = await callEndpoint<BudgetRow>(slug, { year: 2026, department })
+// ENDPOINTS = { budget: "Budget Summary", … } in lib/resources.ts
+const row = await act<BudgetRow>("budget", { year: 2026, department })   // the first record
 ```
 
-Every parameter reaches the action as a string, whatever its type hint, so `int()` and
-`float()` it, and compare booleans explicitly (`flag == "true"`), because `"false"` is
-truthy. The action must return a list; a dict or a scalar fails the call. `page` and
+Parameters are converted to their type hints; a value that does not fit is a 400. Before Datazone 1.8.7 they
+arrive as text, where `"false"` is truthy. The action must return a list; a dict or a scalar fails the call. `page` and
 `page_size` are ignored, so the whole list comes back. Missing required parameters return
 400. The call is synchronous with a 300s cap; longer work is a flow.
 
@@ -462,7 +402,7 @@ Rarely needed from inside the app, but this is the surface:
 | `GET /studio-app/list?branch={branch}` | Apps on a branch with their build state |
 | `GET /studio-app/get-by-id/{id}?branch={branch}` | Status, served `url` (relative to the frontend's mount), `is_stale`, commits |
 | `GET /studio-app/{id}/session-stats?days=30` | Sessions, distinct users, per day and per branch — needs `organisation:manage` |
-| `POST /studio-app/create` | `{name, project, branch?}` — scaffolds and registers |
+| `POST /studio-app/create` | `{name, project, branch?}` — writes a small app and registers it |
 | `PUT /studio-app/update/{id}` | Rewrite the `config.yml` entry |
 | `POST /studio-app/{id}/build?branch={branch}` | Queue a build |
 | `DELETE /studio-app/delete/{id}?branch={branch}` | Remove the entry **and the directory** |

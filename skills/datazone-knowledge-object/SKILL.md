@@ -286,6 +286,11 @@ Create a new object instead, and plan a data migration.
 
 ## Gotchas
 
+- **Object names are unique in the organisation.** A deploy fails when another project already has a `Comment` or a
+  `RuleConfig`. Prefix names per project (`PayRuleConfig`), and filter lookups by project.
+- **Do not name a field `version`.** Every instance write then fails with a 500. Use `plan_version`.
+- **Integers can come back as strings** from the instance API. Convert before comparing.
+- **Deleting an instance is a soft delete.** A new instance with the same primary key continues the old version history.
 - **At least one primary key field is mandatory**; an object with none fails validation.
 - **Unknown keys fail the deploy** — `extra="forbid"` everywhere.
 - **A broken relationship does not fail the deploy.** Verify the target name yourself.

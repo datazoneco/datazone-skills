@@ -1,7 +1,7 @@
 # Endpoint API reference
 
 Load this when calling an endpoint, handing one to a consumer, or reading an error. The
-rules are in `SKILL.md`. Checked on Datazone 1.8.0.
+rules are in `SKILL.md`. Checked against Datazone 1.8.8.
 
 ## Routes
 
@@ -60,8 +60,9 @@ From the CLI: `datazone endpoint call <slug> --filter region=EU --filter limit_r
 
 ## Response shapes
 
-Every successful call is `200` with `{"records": [...]}`. Nothing else: no `total`,
-`page` or `total_pages`, whatever the OpenAPI spec says.
+Every successful call is `200` with `{"records": [...]}`. When a query endpoint is called with
+`page` or `page_size`, `total`, `page`, `page_size` and `total_pages` are set too; otherwise
+they are `null`.
 
 | Type | Each record |
 |---|---|
@@ -93,7 +94,11 @@ Every error body has the same shape:
 
 | Status | `error_class` | When |
 |---|---|---|
-| 400 | `BadRequestError` | Query: a parameter that is not a declared filter. Action: a missing required or an unknown parameter. Vector: no `query`, or a non-numeric `limit` / `score_threshold` (since 1.8; was 500) |
+| 400 | `EndpointFilterIsRequiredError` | A required filter is missing; `detail.filters` lists them |
+| 400 | `InvalidEndpointFilterValueError` | A value does not fit its filter's type or `possible_values` |
+| 400 | `InvalidEndpointPagingError` | `page` below 1, or `page_size` below 1 or over the row limit; `detail.max_page_size` has the limit |
+| 400 | `InvalidEndpointSortFieldError` | `sort_by` is empty or has a quote, backtick or backslash. An unknown column is a `DatazoneReaderQueryError` |
+| 400 | `BadRequestError` | Query: a parameter that is not a declared filter. Action: a missing required or an unknown parameter, or a value that does not fit its type hint. Vector: no `query`, or a non-numeric `limit` / `score_threshold` (since 1.8; was 500) |
 | 400 | `DatazoneReaderQueryError` | ClickHouse rejected the rendered SQL. `detail.message` holds ClickHouse's error, including the SQL |
 | 400 | `DatazoneQueryError` | The rendered SQL is not a `SELECT` |
 | 401 | `MissingTokenError` | No `x-api-key` header |
@@ -101,7 +106,6 @@ Every error body has the same shape:
 | 404 | `EndpointNotFoundError` | No definition has this slug, for example after the endpoint was removed |
 | 422 | `RequestValidationError` | `page` or `page_size` is not an integer |
 | 422 | `UnexpectedResponse` | Vector `limit=0` |
-| 500 | `ValidationError` | `page=0` or `page_size=0` |
 | 500 | `ActionExecutionFailedError` | The action raised. `message` contains the exception, traceback, stdout and stderr |
 | 500 | `ActionEndpointResultMustBeListError` | The action returned something other than a list |
 
@@ -141,11 +145,10 @@ key itself, shown once. `datazone api-key create` takes no scopes. See the
   literals out of the query.
 - **`servers` is always `https://app.datazone.co`.** On any other deployment, Swagger's
   "Try it out" and generated clients call the wrong host. Override the base URL.
-- **The response schema promises `total`, `page`, `page_size` and `total_pages`** as
-  required fields. They never come back. Only rely on `records`.
-- **`page`, `page_size` and `sort_by` are listed** for every endpoint, and do nothing.
-- **Query endpoints list their filters.** `optional: false` shows as `required: true`, and
-  `enum` filters show their values, but neither is enforced.
+- **Only `records` is required in the response schema.** `total`, `page`, `page_size` and
+  `total_pages` are nullable: they are set when the call is paged.
+- **Query endpoints list `page`, `page_size`, `sort_by` and their filters.** `optional: false`
+  shows as `required: true`, and `enum` filters show their values.
 - **Action endpoints list the function's parameters**, with Python type hints mapped to
   OpenAPI types and defaults as strings (`"False"`, `"0"`).
 - **Vector endpoints list no parameters at all**: `query`, `limit` and `score_threshold`
