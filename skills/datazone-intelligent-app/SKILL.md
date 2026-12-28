@@ -69,12 +69,16 @@ app:
       - type: number
         name: revenue_total
         title: "Total Revenue"
-        query: "SELECT sum(amount) AS revenue FROM orders"
+        query: "SELECT sum(amount) AS revenue FROM orders_7d8caa"
         metrics:
           - name: revenue
             label: "Revenue"
             format: "$0,0"
 ```
+
+**`FROM` takes the dataset's alias, not its name.** A pipeline output named `orders` is the table
+`orders_<6 hex>`; read the alias from `GET /api/v1/dataset/list` or the dataset page. A bare
+`orders` can silently read another project's table.
 
 ## How the pieces connect
 
@@ -114,7 +118,7 @@ components:
       affected_variable: region       # points at the variable
       options:
         type: sql
-        query: "SELECT DISTINCT region AS value, region AS label FROM orders"
+        query: "SELECT DISTINCT region AS value, region AS label FROM orders_7d8caa"
 
   charts:
     - type: bar
@@ -122,7 +126,7 @@ components:
       title: "Revenue by Region"
       query: |
         SELECT region, sum(amount) AS revenue
-        FROM orders
+        FROM orders_7d8caa
         {% if region %}WHERE region = '{{ region }}'{% endif %}
         GROUP BY region
       dimensions:
@@ -133,6 +137,11 @@ components:
           label: "Revenue"
           format: "$0,0"
 ```
+
+**Put a string variable in single quotes and do not escape it yourself.** From Datazone 1.8.3 the
+value is escaped when it is rendered, which protects quoted text only: never render a user's
+value as a column or table name. A dropdown with `multiple: true` renders as an array literal,
+so use it without quotes: `{% if regions %}WHERE has({{ regions }}, region){% endif %}`.
 
 Guard every variable with `{% if %}`. Variables are empty until the user picks a value,
 and an unguarded `WHERE region = ''` returns nothing on first load.
@@ -241,9 +250,9 @@ mean the app deployed. Check the result one of these ways:
 
 - **In the UI** — the project page shows the deploy status and, on failure, the exact
   validation error and which step failed.
-- **Via the API** — `GET /project/activities/{project_id}` returns recent pushes with
+- **Via the API** — `GET /api/v1/project/activities/{project_id}` returns recent pushes with
   their `deploy_status` (`CHECKING`, `SUCCESS`, `FAILED`) and per-step errors.
-  `GET /intelligent-app/list?filters=[project.$id][$eq]:{project_id}` confirms the app
+  `GET /api/v1/intelligent-app/list?filters=[project.$id][$eq]:{project_id}` confirms the app
   exists.
 
 Failures report the Pydantic error path, which names the offending key exactly — read it
@@ -254,11 +263,14 @@ Authenticate API calls with an `x-api-key` header:
 
 ```bash
 curl -H "x-api-key: $DATAZONE_API_KEY" \
-  "https://<your-datazone-host>/project/activities/<project_id>"
+  "https://<your-datazone-host>/api/v1/project/activities/<project_id>"
 ```
 
 ## Related
 
+- `datazone-pipeline` — producing the datasets the charts read
+- `datazone-studio-app` — when users must write data, or need their own pages and workflows
+- `datazone-api` — auth and filter syntax for the calls above
 - `datazone-project-setup` — cloning a project, profiles, and the deploy loop
 
 ## Reference

@@ -7,7 +7,7 @@ endpoint:
     query: |
       SELECT order_no, day, region, category, amount, count() OVER () AS total_rows
       FROM sales_a1b2c3
-      {% if region %}WHERE region = '{{ region | replace("\\", "\\\\") | replace("'", "\\'") }}'{% endif %}
+      {% if region %}WHERE region = '{{ region }}'{% endif %}
       ORDER BY day DESC, order_no DESC
       LIMIT {{ (limit_rows or 50) | int }} OFFSET {{ (offset_rows or 0) | int }}
     filters:

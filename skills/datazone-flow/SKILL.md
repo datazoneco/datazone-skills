@@ -274,6 +274,9 @@ A failed deploy lists each flow error under **Validating files** in the activity
 ## Related
 
 - `datazone-api` — calling flows and reading run status
+- `datazone-pipeline` — the pipelines a flow can run
+- `datazone-knowledge-object` — records a flow reads or writes
+- `datazone-studio-app` — starting a flow from an app and showing its progress
 - `datazone-project-setup` — the deploy loop
 
 Official docs: https://docs.datazone.co/reference/flows/overview

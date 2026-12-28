@@ -351,7 +351,9 @@ error `variant="destructive"`. An inline action in an alert is `size="sm" varian
 
 ## Numbers
 
-| Value | Call | TR | EN |
+The examples use TRY; pass the app's `CURRENCY` (`lib/app.ts`).
+
+| Value | Call | Turkish | English |
 |---|---|---|---|
 | count | `number(1234)` | `1.234` | `1,234` |
 | money, full | `money(29143958, "TRY")` | `29.143.958 TL` | `TRY 29,143,958` |
@@ -368,7 +370,7 @@ error `variant="destructive"`. An inline action in an alert is `size="sm" varian
 `pct`, `signedPct` and `points` print fixed decimals (default 1; pass `0` for whole percents). An app adds its
 own formatters (weekday, time of day, relative time) to `lib/format.ts` with the same optional `lang` argument.
 Never `toFixed`, `toLocaleString`, a template like `%${x}` or a hard-coded locale in a component. Amounts in another currency show that
-currency and the TL equivalent ("0,036 EUR ≈ 2,02 TL").
+currency and the equivalent in the app's own ("0.036 EUR ≈ 0.04 USD").
 
 ## Data loading
 

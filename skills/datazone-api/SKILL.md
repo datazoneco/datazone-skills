@@ -139,7 +139,7 @@ GET /api/v1/user/me
 # deploy status of recent pushes
 GET /api/v1/project/activities/{project_id}
 
-# call a published endpoint
+# call a published endpoint; paging works on query endpoints (datazone-endpoint)
 GET /api/v1/endpoint/{slug}?page=1&page_size=50
 ```
 

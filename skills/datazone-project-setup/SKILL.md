@@ -94,7 +94,7 @@ skills/<name>/SKILL.md  # Orion project skills — loaded without a config.yml e
 
 `config.yml` declares `project_name`, `project_id`, and one list per resource type
 (`pipelines`, `apps`, `endpoints`, `actions`, `flows`, `objects`, `widgets`,
-`studio_apps`, `rulesets`). Paths are free-form; the directory names above are
+`studio_apps`, `containers`, `metrics`, `rulesets`). Paths are free-form; the directory names above are
 convention, not requirement.
 
 Two files are read without being listed in `config.yml`:
@@ -115,7 +115,7 @@ Two files are read without being listed in `config.yml`:
 ```bash
 datazone project pull        # fast-forward from origin
 # ...edit files...
-datazone project deploy -c "add revenue chart"
+datazone project deploy --commit-message "add revenue chart"
 ```
 
 `datazone project deploy` is not a build step. It does exactly this:
@@ -123,7 +123,7 @@ datazone project deploy -c "add revenue chart"
 1. Refuses to run if origin has commits you do not have locally
 2. Checks out `main`
 3. `git add -A` — **stages everything**, including unrelated files
-4. Commits (an auto-generated UUID if you give no `-c` message)
+4. Commits (an auto-generated UUID if you give no `--commit-message`)
 5. Pushes `main`
 
 If you prefer control over what gets committed, use plain git instead:
@@ -143,14 +143,15 @@ so **a successful push does not mean a successful deploy.**
 
 ```bash
 datazone project summary       # resources and their deploy status
-datazone project activities    # recent pushes, deploy status, per-step errors
+datazone project activities list <project_id>    # recent pushes and their deploy status, no error text
 ```
 
-Or via the API with an `x-api-key` header:
+The error text of a failed step comes from the API, with an `x-api-key` header
+(`items[0].deploy_steps[].errors`):
 
 ```bash
 curl -H "x-api-key: $DATAZONE_API_KEY" \
-  "https://<your-host>/project/activities/<project_id>"
+  "https://<your-host>/api/v1/project/activities/<project_id>"
 ```
 
 Deploy status moves `CHECKING` → `SUCCESS` or `FAILED`. On failure the activity records
@@ -176,6 +177,15 @@ leaves the previously deployed version in place — it never partially applies.
 
 ## Related
 
-- `datazone-intelligent-app` — building dashboard YAML
+What to build next, by need:
+
+- `datazone-pipeline` — datasets from code
+- `datazone-intelligent-app` — dashboards in YAML
+- `datazone-studio-app` — React apps with their own pages, forms and workflows
+- `datazone-endpoint` — a query, action or vector search as a REST API
+- `datazone-knowledge-object` — records that users or apps write
+- `datazone-flow` — multi-step work with LLM, REST and Python nodes
+- `datazone-container` — long-running services
+- `datazone-api` · `datazone-settings` — the REST API; users, roles, API keys, audit logs
 
 Official docs: https://docs.datazone.co

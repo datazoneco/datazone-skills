@@ -9,40 +9,11 @@ keep to the tokens and shared components, and say in your summary what you decid
 
 ## Start from the kit
 
-`assets/scaffold/` is a complete working app: it type-checks, passes its tests and builds.
+The kit is a complete working app: shell, tokens, shared components, data helpers, tests. **`registry.md` has the
+commands that install it, and the table from need to component.** Install the files; do not copy or retype them.
 
-**First look: is `src/components/layout/app-shell.tsx` already there?** Then the app was created with the kit: skip steps 1
-and 2. Do not copy it again, that would overwrite the app's own changes.
-
-1. When rebuilding an app, first delete the old pages and components you will replace: leftovers break the type check. Copy
-   `assets/scaffold/src/` over `studio/<alias>/src/`, keeping the paths. Keep the app's own `lib/datazone.ts` and `lib/utils.ts`, but patch `readError` (`build.md` → The SDK); `components/app-layout.tsx` is replaced by the kit's shell and can be deleted.
-2. Merge `assets/scaffold/package.json` (dependencies, devDependencies, `overrides`, the `test` and `dev:mock` scripts) into the app's.
-   Take `assets/scaffold/vite.config.js` for local preview against live data. Set `"baseColor": "neutral"` in `components.json`.
-3. Set `lib/app.ts`: app key, default language (the users' language), currency, agent name. Fill `lib/dict-app.ts`.
-4. Build once before adding pages: `npm install && npx tsc --noEmit && npx vitest run && npx vite build`.
-
-The kit replaces the scaffold's look on purpose. Do not mix it with other starter tiles or layouts.
-
-| Kit file | What it fixes for every app |
-|---|---|
-| `index.css` | all tokens, both themes, fonts, the grid skin |
-| `lib/app.ts` | `APP_KEY`, `DEFAULT_LANG`, `CURRENCY`, `IS_MOCK`, `AGENT_NAME` — the only per-app constants |
-| `lib/i18n.ts`, `dict.ts`, `dict-app.ts`, `lang.ts` | `t("area.key", vars)`, Turkish + English side by side |
-| `lib/format.ts` | every number and date: `number`, `decimal`, `compact`, `money`, `signedMoney`, `pct`, `signedPct`, `points`, `date`, `dateTime`, `timeOrDate`, `monthLabel`, `duration` |
-| `lib/resources.ts`, `api.ts`, `objects.ts`, `data.ts` | endpoints and objects by name; `ep()` / `act()` with the cache handled; list, create, update and history of object records; `useAsync`, `num`, `str`, `bool` |
-| `lib/url.ts`, `lib/status.ts`, `lib/insight.ts` | list state in the URL; one status map per vocabulary; Orion's stored text |
-| `lib/scope.ts` | `SCOPE_KEYS`, `scopeSearch`: the app-wide scope every link keeps |
-| `lib/theme.ts`, `me.ts`, `session.ts`, `agent.ts`, `xlsx.ts` | theme switch, signed-in user, session expiry, Orion transport, Excel export |
-| `components/layout/` | `AppShell` (+ `useCrumb`), `nav.ts` (tabs), `header-controls`, `CommandPalette`, `ContextStrip` |
-| `components/common/` | `PageHeader`, `Panel`, `KpiCard` / `KpiRow`, `StatusBadge`, `SeverityBadge`, `InfoTip`, `ValueChip`, `EntityTag`, `Pager`, `SaveBar`, `ConfirmDialog`, `EmptyState`, `ErrorState`, `PageSkeleton`, `RouteBoundary`, `SessionBanner` |
-| `components/common/list-bits.tsx` | `SearchInput`, `MultiFilter`, `ClearFilters`, `SortHead`, `rowLink`, `useListBack` |
-| `components/orion/`, `context/orion-context.tsx` | `OrionPanel`, `OrionCard`, `AskOrion`, `useOrion().ask(…)` |
-| `components/charts/chart-kit.tsx` | `AXIS`, `GRID`, `BAR`, `LINE`, `VIZ`, `ChartFrame`, `ChartTip`, `ChartLegend` |
-| `App.tsx`, `main.tsx`, `pages/not-found.tsx` | lazy routes inside the shell, provider order, toaster |
-| `lib/__tests__/` | dictionary parity and format tests; keep them, add the app's own |
-
-`components/ui/` in the kit holds the shadcn components it uses, already fixed for this stack; add others with the
-CLI, then pin the exact versions in `package.json` and check that Radix is there once, as `radix-ui`. An editable grid also needs `handsontable` + `@handsontable/react-wrapper` (check the licence first).
+Do not mix the kit with other starter tiles or layouts. An editable grid also needs `handsontable` +
+`@handsontable/react-wrapper` (check the licence first).
 
 The app's own components go in `components/app/`, its pages in `pages/`. `npm run dev:mock` runs the app on the fixtures in
 `dev/mock.ts`, for a first look before anything is deployed.
@@ -58,7 +29,9 @@ Build pages from `pages.md`; take recipes (filters, tables, forms, charts, grids
 5. **States are honest.** Loading keeps the final size. Old results stay visible while new ones compute. "Not checked" never looks like "passed". An error says what to do.
 6. **Writes are explicit.** Edits are a visible draft until saved; destructive and workflow steps are confirmed; the app says what a save triggers and when it takes effect.
 7. **Orion assists; it does not decide.** It reads and explains, is always teal with `Sparkles`, and never changes data.
-8. **Two languages, formatted exactly,** in every app (the kit ships Turkish and English), through `lib/format.ts` and `lib/dict.ts`.
+8. **The users' language, formatted exactly,** through `lib/format.ts` and the dictionary. The kit ships English and Turkish: set
+   `DEFAULT_LANG`, and fill both, because the language switch is in the header. If the users need only one, remove `LangToggle` from
+   the shell. For another language, add it to `lib/lang.ts`, `format.ts` and the dictionaries.
 9. **Codes are mono, names are prose; amounts are never mono.** `1000 · Sample Ltd` via `EntityTag`.
 
 ## The standard: one answer per need
@@ -75,7 +48,7 @@ Build pages from `pages.md`; take recipes (filters, tables, forms, charts, grids
 | AI | the name is **Orion**; `ai` token; header `OrionButton` + right `Sheet` (`sm:max-w-lg`); `OrionCard` on pages | "… Assistant / Bot" in the UI, `chart-2`, `info`, violet or blue for AI, a tab as the only way in |
 | Filters, sort, page, open tab | `useSearchParams`, written with `{ replace: true }`; changing a filter resets the page. Opening a record or a chat is a normal navigation (push) | `useState` |
 | A filter with several values | `MultiFilter` (repeated key: `?status=A&status=B`); `Select size="sm"` only when exactly one value makes sense | a single-select for status or severity |
-| Routes and query keys | English, lower-case (`/findings/:id`, `?q=&status=&page=`); labels come from the dictionary | Turkish slugs, mixed languages |
+| Routes and query keys | English, lower-case (`/findings/:id`, `?q=&status=&page=`); labels come from the dictionary | translated slugs, mixed languages |
 | Search box | `SearchInput` (`h-8`, icon, clear, 300 ms debounce into `?q=`) | `h-9`, `rounded-full`, hand-written debounce |
 | Segmented choice | `ToggleGroup variant="outline" size="sm"`, items `px-3 text-xs` | hand-rolled pill groups |
 | Table | shadcn `Table className="text-[13px]"` in `Card className="gap-0 overflow-hidden py-0"`, header `bg-muted/40 text-xs`, `SortHead`, numbers `text-right tabular-nums`, `Pager` in the card footer, 50 rows | raw `<table>`, uppercase heads, centred pagers |
@@ -110,7 +83,7 @@ A page is finished when every slot is filled. If an app has no use for one, say 
 ```
 [session expired] [sample data]                                                    ← banners, above the header
 ┌ header: sticky top-0 z-30 h-14 border-b bg-background/95 backdrop-blur, max-w-[1440px] ─────────────────────┐
-│ [logo h-6] │ App › Tab › Record        [scope selects] [Search ⌘K] [✦ Orion] │ [TR|EN] ☾ (AB)                │
+│ [logo h-6] │ App › Tab › Record        [scope selects] [Search ⌘K] [✦ Orion] │ [EN|TR] ☾ (AB)                │
 └─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
   h1  text-2xl font-semibold tracking-tight      app name
   p   mt-1 max-w-3xl text-sm text-muted-foreground   one sentence: what it does, and what it does not
@@ -160,7 +133,7 @@ Tints are `border-x/30 bg-x/10 text-x` (text `text-foreground` on `warning` and 
 3. Every status and severity shows icon + label; unknown values do not crash.
 4. Reload, back button and a pasted link reproduce the same view.
 5. Loading, empty, error and read-only states of each page, without layout jumps.
-6. 1440 and 390 px, light and dark, both languages, no console errors, no sideways page scroll.
+6. 1440 and 390 px, light and dark, every language the app offers, no console errors, no sideways page scroll.
 7. `npx tsc --noEmit && npx vitest run && npx vite build`.
 
 Labels in the examples are English; the app takes them from the dictionary in the user's language.

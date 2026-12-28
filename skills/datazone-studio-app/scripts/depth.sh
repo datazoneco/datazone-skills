@@ -30,7 +30,7 @@ check "KPIs lead to the list behind them"   'in_app "toLabel="' "to + toLabel on
 check "filters live in the URL"             'in_app "useUrlState|useSearchParams|filtersFromSearch"' "useUrlState (lib/url.ts)"
 check "in-app guide"                        'grep -qE "path=\"/?(guide|methodology|help)" "$SRC/App.tsx"' "a guide tab"
 echo "Everywhere"
-check "two languages"                       '[ -f "$SRC/lib/dict.ts" ]' "lib/dict.ts, lib/dict-app.ts"
+check "texts come from a dictionary"       '[ -f "$SRC/lib/dict.ts" ]' "lib/dict.ts, lib/dict-app.ts"
 check "dark theme can be switched on"       'has "ThemeToggle"' "ThemeToggle in the header"
 check "command palette"                     'has "<CommandPalette"' "CommandPalette (kit)"
 check "tests"                               'find "$SRC" -name "*.test.ts*" | grep -vE "/(dict|format)\.test\." | grep -q .' "a test for the logic of this app; the kit tests do not count"

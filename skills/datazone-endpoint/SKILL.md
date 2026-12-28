@@ -41,7 +41,7 @@ endpoint:
     query: |
       SELECT order_id, order_date, customer_name, amount
       FROM orders_7d8caa
-      WHERE region = '{{ region | replace("\\", "\\\\") | replace("'", "\\'") }}'
+      WHERE region = '{{ region }}'
       {% if min_amount %}AND amount >= {{ min_amount | float }}{% endif %}
       ORDER BY order_date, order_id
       LIMIT {{ (limit_rows or 50) | int }} OFFSET {{ (offset_rows or 0) | int }}
@@ -79,51 +79,53 @@ query template by name.
 | `optional` | Defaults to `true` |
 | `possible_values` | List of allowed values, for `enum` |
 
-**`type`, `optional: false` and `possible_values` only document the parameter.** None of
-them is enforced when the endpoint is called. A missing required filter is undefined in
-the template, so `WHERE region = '{{ region }}'` becomes `WHERE region = ''` and the call
-returns `{"records": []}` with a 200. An enum value outside `possible_values` passes
-through the same way. Check required values in the SQL if an empty result would mislead
-the caller.
-
-A parameter that is not a declared filter returns 400.
+**The call is checked against this list.** A missing required filter, a value that does not
+fit its `type`, an enum value outside `possible_values` and a parameter that is not declared
+each return 400. An absent optional filter is undefined in the template.
 
 Keep filter names unique, ignoring case. `Region` and `region` are rejected only when
 the endpoint is created through the API; a pushed file deploys with both, and they then
 act as two separate parameters.
 
-### The query is a Jinja2 template, and you do the quoting
+### The query is a Jinja2 template: you add the quotes, Datazone escapes the value
 
-The query is rendered with plain Jinja2 and the result goes to ClickHouse as-is. **Filter
-values are not quoted, escaped or type-checked.** This has consequences:
-
-- **Strings need quotes.** `WHERE region = {{ region }}` renders as `WHERE region = EU`,
-  which fails as an unknown identifier.
-- **Quotes alone are not enough.** With `'{{ region }}'`, a value containing `'` rewrites
-  the query. Escape backslashes, then quotes:
-  `'{{ v | replace("\\", "\\\\") | replace("'", "\\'") }}'`.
-- **Numbers go through a filter.** Use `{{ v | int }}` or `{{ v | float }}`. A non-numeric
-  value then renders as `0` instead of as SQL. Remember that `0` is then a real bound:
-  `min_amount=abc` keeps every row.
+- **Put string, enum and date values in single quotes:** `'{{ region }}'`,
+  `toDate('{{ since }}')`. Backslashes and quotes in the value are already escaped.
+- **Do not escape again.** A `replace("'", …)` in the template escapes twice: `O'Brien` is
+  then compared as `O\'Brien` and matches nothing.
+- **Never render a string outside single quotes**, as a column, a table or a sort direction.
+  The escaping protects only quoted text. Map the choice with `{% if %}` instead.
+- **Numbers need no quotes:** `{{ min_amount | float }}`, `{{ limit_rows | int }}`.
 - **Optional filters need a guard.** Wrap the clause in `{% if name %}…{% endif %}`.
   Otherwise an absent filter renders as an empty string in the middle of the SQL.
-- **Dates are strings too.** Quote and escape them, then convert:
-  `toDate('{{ since | replace("\\", "\\\\") | replace("'", "\\'") }}')`.
+- **Booleans are text in the template**, so `{% if flag %}` is true for `false`. Compare:
+  `{% if flag == 'true' %}`.
 
-Treat every filter as untrusted, because anyone who can invoke the endpoint controls it.
+**This holds from Datazone 1.8.3.** Older deployments neither escape nor check values, and a
+`'` in a value rewrites the query. On a self-hosted deployment, check once:
+
+```bash
+datazone endpoint validate "SELECT '{{ v }}' AS v" --project-id <id> --filters "{\"v\": \"a'b\"}"
+```
+
+`Rendered query: SELECT 'a\'b'` means Datazone escapes. On an error, escape in the template:
+`'{{ v | replace("\\", "\\\\") | replace("'", "\\'") }}'`.
 
 ### Several values, and paging
 
 - **A repeated parameter keeps only its last value.** `?country=TR&country=DE` renders as
   `DE`. Pass a comma-separated string and split it in SQL:
-  `WHERE has(splitByChar(',', '{{ countries | replace("\\", "\\\\") | replace("'", "\\'") }}'), country)`.
-- **Page in the SQL, with your own filters.** The route accepts `page`, `page_size` and
-  `sort_by`, but ignores them. Declare filters such as `limit_rows` and `offset_rows`, and
-  end the query with
-  `LIMIT {{ (limit_rows or 50) | int }} OFFSET {{ (offset_rows or 0) | int }}`. A filter
-  named `page`, `page_size` or `sort_by` never reaches the template.
+  `WHERE has(splitByChar(',', '{{ countries }}'), country)`.
+- **Every query endpoint takes `page`, `page_size` and `sort_by`** (from 1.8.3), without
+  declaring them. With `page` or `page_size` (default 20) the response also has `total`,
+  `page`, `page_size` and `total_pages`. `sort_by=-amount` sorts descending by a result
+  column. They apply to the result of your query, so leave `LIMIT` out of a query that
+  callers page, and pass a `sort_by` that makes the order stable.
+- **Or page in the SQL**, when the query itself must control it: declare `limit_rows` and
+  `offset_rows`, as in the example above, and return the total with `count() OVER ()`.
+  Do not declare filters named `page`, `page_size` or `sort_by`: they never reach the template.
 - **Results are capped** at the deployment's query row limit (`DATASET_QUERY_ROW_LIMIT`, 500
-  on dev). A larger `LIMIT` is clamped to it.
+  by default). A larger `LIMIT` is clamped to it, and a larger `page_size` is a 400.
 
 ## Action endpoints
 
@@ -146,7 +148,7 @@ from datazone.actions import action, execute_query
 
 @action
 def customer_totals(region: str, min_total: float = 0, include_orders: bool = False):
-    min_total = float(min_total)                         # every parameter is a string
+    min_total = float(min_total)                         # text before Datazone 1.8.7
     include_orders = str(include_orders).lower() == "true"
     ...
     return records                                       # must be a list
@@ -154,9 +156,10 @@ def customer_totals(region: str, min_total: float = 0, include_orders: bool = Fa
 
 How action endpoints behave:
 
-- **Every parameter is passed to the action as a string.** The type hints are not
-  applied: `year: int` receives `"2024"`, and `flag: bool` receives `"false"`, which is
-  truthy. Convert the values inside the action.
+- **Parameters are converted to their type hints** (`str`, `int`, `float`, `bool`, and `dict`
+  or `list` from JSON), and a value that does not fit is a 400. A parameter with any other
+  hint, or none, arrives as text. Before 1.8.7 every value was text, and `"false"` is truthy;
+  the conversions in the example work on both.
 - **A missing required parameter returns 400**, and so does a parameter the function does
   not take. Both messages name the parameter.
 - **The action must return a list**, which becomes `records`. Returning a dict is a 500,
@@ -214,7 +217,8 @@ curl -G -H "x-api-key: $DATAZONE_API_KEY" \
   --data-urlencode region=EU --data-urlencode "customers=O'Brien Ltd,Acme GmbH"
 ```
 
-The call is `GET` only, and a success is always `{"records": [...]}`. Errors are
+The call is `GET` only, and a success is `{"records": [...]}`, plus the paging fields when a query
+endpoint is paged. Errors are
 `{"message", "detail", "error_class"}`. Status codes, response shapes and every route:
 `references/api-reference.md`.
 
@@ -264,15 +268,14 @@ https://<your-host>/api/v1/endpoint/<slug>/docs
 ```
 
 Before pointing a client generator at the spec, know that it hardcodes
-`servers` to `https://app.datazone.co`, promises `total` / `page` fields that never come
-back, and lists no parameters for vector endpoints. Details:
+`servers` to `https://app.datazone.co` and lists no parameters for vector endpoints. Details:
 `references/api-reference.md`.
 
 ## Deploy errors
 
 A pushed file is validated in the deploy's `VALIDATE_SYNTAX` step. **One invalid endpoint
 file fails the whole deploy**, and nothing in that commit is loaded. Read the error, with
-the file path, from `GET /project/activities/<project_id>` → `items[0].deploy_steps`.
+the file path, from `GET /api/v1/project/activities/<project_id>` → `items[0].deploy_steps`.
 
 API calls that write to the repository and redeploy, such as `POST /endpoint/create`,
 return **422 `InvalidEndpointContentError`** when any endpoint file in the project is
@@ -287,12 +290,10 @@ Every validation error, and what deploys fine but fails at call time:
 - **The file needs a single top-level `endpoint:` mapping.** The list form fails the deploy.
 - **The table name is the dataset alias with its suffix.** A bare name can silently read
   another project's table.
-- **Filter values are pasted into the SQL unquoted and unescaped.** Quote and escape them
-  in the template.
-- **`optional: false` and `possible_values` are not enforced.** A missing required filter
-  renders as empty and returns no rows.
-- **`page`, `page_size` and `sort_by` do nothing.** Page and sort in the SQL. `page=0`
-  returns a 500, not a 400.
+- **Put string filters in single quotes and do not escape them again.** Datazone escapes the
+  value; a second escape makes `O'Brien` match nothing.
+- **`page`, `page_size` and `sort_by` work on query endpoints only.** Action and vector
+  endpoints ignore them.
 - **A repeated parameter keeps its last value.** Pass lists comma-separated.
 - **Do not alias an aggregate with its column's name** (`sum(amount) AS amount`): later uses of `amount` mean the sum, and the
   query fails or changes meaning.
@@ -301,7 +302,7 @@ Every validation error, and what deploys fine but fails at call time:
   right after the data changes.
 - **Filter names shorter than 3 characters fail validation.** `id` is rejected; `key` is
   fine.
-- **Action parameters are strings; unknown ones are a 400.** Vector endpoints ignore
+- **Unknown action parameters are a 400.** Vector endpoints ignore
   unknown parameters instead.
 - **The action must deploy before the endpoint that points at it.** Use two pushes.
 - **Slugs are unpredictable and differ per branch.** Look a slug up after deploy

@@ -4,7 +4,7 @@ Load this when writing the data layer of a studio app. The rules are in `build.m
 
 ## `@/lib/datazone`
 
-Vendored in the scaffold at `src/lib/datazone.ts` and editable. Every call is same-origin,
+Vendored in every app at `src/lib/datazone.ts` and editable. Every call is same-origin,
 relative, and sends the Datazone session cookie — that cookie is the whole authentication
 mechanism, so an absolute URL or an added `Authorization` header makes the request
 anonymous.
@@ -192,7 +192,7 @@ const columns = execution.data_schema ?? []   // [{ name: "region", type: "Strin
 
 // A published endpoint — the query lives server-side, so the app ships no SQL.
 // endpointSlug is in src/lib/resources.ts (below). Paging and lists are the endpoint's own
-// filters: page_size is ignored, and a repeated parameter keeps only its last value.
+// filters here, and a repeated parameter keeps only its last value.
 const { records } = await callEndpoint<{ day: string; revenue: number }>(await endpointSlug("Daily Revenue"), {
   regions: ["EU", "UK"].join(","),
   limit_rows: 50,
@@ -201,9 +201,8 @@ const { records } = await callEndpoint<{ day: string; revenue: number }>(await e
 ```
 
 Prefer an endpoint over `executeQuery` for any query the app depends on: the SQL stays
-server-side. The filters are **not** bound parameters: the query is a Jinja2 template and
-values are pasted in as-is, so quote and escape strings in the template itself. See
-`datazone-endpoint`.
+server-side. The query is a Jinja2 template: put string filters in single quotes and Datazone
+escapes the value (from 1.8.3). See `datazone-endpoint`.
 
 ```yaml
 # endpoints/sales-by-category.yml
@@ -214,7 +213,7 @@ endpoint:
     query: |
       SELECT category, sum(amount) AS revenue
       FROM sales_a1b2c3
-      WHERE country = '{{ country | replace("\\", "\\\\") | replace("'", "\\'") }}'
+      WHERE country = '{{ country }}'
       {% if min_quantity %}AND quantity >= {{ min_quantity | int }}{% endif %}
       GROUP BY category
     filters:
@@ -226,11 +225,11 @@ endpoint:
 ```
 
 `FROM` takes the dataset's alias, as in `executeQuery`. `GET /endpoint/{slug}` is the only call — there is no POST variant — and the response is
-always `{records}`, whether the endpoint is a query, an action or a vector search. `page`,
-`page_size` and `sort_by` are accepted but **ignored**, so page and sort in the SQL with
-filters of your own (`limit_rows`, `offset_rows`). Every other parameter must be a declared
+always `{records}`, whether the endpoint is a query, an action or a vector search. Query endpoints also take
+`page`, `page_size` and `sort_by` (from 1.8.3), and a paged answer has `total` and `total_pages` next to `records`. The kit's
+`ep()` returns only the rows: with it, page through `limit_rows` / `offset_rows` filters and `count() OVER ()`. Every other parameter must be a declared
 filter (400 otherwise) or, for an action, an action parameter. Rows are capped at the
-deployment's query row limit (500 on dev).
+deployment's query row limit (500 by default).
 
 **Query endpoint results are cached for an hour** per user and rendered query. An endpoint
 that reads a view returns the old rows after a refresh, until the cache expires. Either
@@ -254,7 +253,7 @@ A list item has no top-level `slug`; the served one is `definition.slug`.
 # actions/budget_summary.py — registered under `actions:` in config.yml
 @action
 def budget_summary(year: str, department: str, synced_at: str = "") -> list[dict]:   # act() always sends synced_at
-    year = int(year)   # endpoint parameters arrive as strings
+    year = int(year)   # text before Datazone 1.8.7
     ...
     return [{"department": department, "planned": planned, "actual": actual}]
 ```
@@ -273,9 +272,8 @@ endpoint:
 const row = await act<BudgetRow>("budget", { year: 2026, department })   // the first record
 ```
 
-Every parameter reaches the action as a string, whatever its type hint, so `int()` and
-`float()` it, and compare booleans explicitly (`flag == "true"`), because `"false"` is
-truthy. The action must return a list; a dict or a scalar fails the call. `page` and
+Parameters are converted to their type hints; a value that does not fit is a 400. Before Datazone 1.8.7 they
+arrive as text, where `"false"` is truthy. The action must return a list; a dict or a scalar fails the call. `page` and
 `page_size` are ignored, so the whole list comes back. Missing required parameters return
 400. The call is synchronous with a 300s cap; longer work is a flow.
 
@@ -404,7 +402,7 @@ Rarely needed from inside the app, but this is the surface:
 | `GET /studio-app/list?branch={branch}` | Apps on a branch with their build state |
 | `GET /studio-app/get-by-id/{id}?branch={branch}` | Status, served `url` (relative to the frontend's mount), `is_stale`, commits |
 | `GET /studio-app/{id}/session-stats?days=30` | Sessions, distinct users, per day and per branch — needs `organisation:manage` |
-| `POST /studio-app/create` | `{name, project, branch?}` — scaffolds and registers |
+| `POST /studio-app/create` | `{name, project, branch?}` — writes a small app and registers it |
 | `PUT /studio-app/update/{id}` | Rewrite the `config.yml` entry |
 | `POST /studio-app/{id}/build?branch={branch}` | Queue a build |
 | `DELETE /studio-app/delete/{id}?branch={branch}` | Remove the entry **and the directory** |

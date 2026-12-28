@@ -4,7 +4,7 @@ import { EmptyState } from "@/components/common/empty-state"
 import { PageHeader } from "@/components/common/page-header"
 import { useT } from "@/lib/i18n"
 
-/** Placeholder so the kit builds on its own. Replace it with the overview in references/pages.md. */
+/** Placeholder so the kit builds on its own. Replace it with the overview in the datazone-studio-app skill, references/pages.md. */
 export default function OverviewPage() {
   const t = useT()
   return (

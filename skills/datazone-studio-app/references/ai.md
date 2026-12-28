@@ -66,6 +66,7 @@ from datetime import datetime, timezone
 from datazone.actions import Agent, KnowledgeObject, action, execute_query
 
 SCHEMA = {"title": "Explanation", "type": "object", "required": ["text"], "properties": {"text": {"type": "string"}}}
+LANGUAGES = {"en": "English", "tr": "Turkish"}         # the languages the app offers
 KEY = re.compile(r"^[A-Za-z0-9|:_\-.]{1,80}$")
 INSIGHT = "object_main_pay_insight_<suffix>"           # platform-limits.md → Objects in SQL
 FINDING = "<alias of the finding dataset>"
@@ -77,7 +78,7 @@ def rows(sql):
 def ai_explain(subject: str, lang: str = "en", force: str = "", synced_at: str = ""):
     if not KEY.match(subject or ""):                      # it goes into SQL
         raise ValueError("invalid subject")
-    lang = "tr" if lang == "tr" else "en"
+    lang = lang if lang in LANGUAGES else "en"
     kind, _, ident = subject.partition(":")
     if kind != "finding":
         raise ValueError("unknown subject")
@@ -91,7 +92,7 @@ def ai_explain(subject: str, lang: str = "en", force: str = "", synced_at: str =
         return [stored[0]]
 
     system = ("Explain this finding to the person who has to resolve it: what is wrong, expected against actual, what to "
-              "check first. Use only the facts given. At most 120 words. " + ("Write in Turkish." if lang == "tr" else "Write in English."))
+              "check first. Use only the facts given. At most 120 words. " + f"Write in {LANGUAGES[lang]}.")
     answer = Agent(model="<model>", model_account="<model account id>", response_format=SCHEMA).invoke(
         {"messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(facts, default=str)}]})
     text = (answer.get("structured_response") or {}).get("text", "").strip()

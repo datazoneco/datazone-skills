@@ -1,4 +1,4 @@
-# Building: scaffold, rules, data access, logic
+# Building: files, rules, data access, logic
 
 A studio app is a Vite + React single-page app stored in the project repository. Datazone
 builds it in a sandboxed Kubernetes job and serves the static bundle at a real URL behind
@@ -17,8 +17,9 @@ route that silently does not exist.
 
 The app must already exist. Create it in the UI ("New studio app"), with
 `datazone studio-app create --name "Sales Dashboard" --project-id <id> [--branch …]`, or with
-`POST /studio-app/create`. Each scaffolds every file below and registers it in `config.yml` in
-one commit. Do not hand-write the scaffold — pull the branch and edit what is there.
+`POST /studio-app/create`. Each writes a small working app and registers it in `config.yml` in
+one commit. Pull the branch, then install the kit over it with one command (`registry.md`). Do not
+write these files by hand.
 
 ```yaml
 # config.yml — created for you
@@ -50,11 +51,11 @@ available, run `npm install && npx tsc --noEmit && npx vite build` in `studio/<a
 before pushing. It catches type errors and missing imports in seconds rather than one
 build later. Vite 7 needs Node 20.19+ or 22.12+; an older one warns or fails here, not in the
 sandbox. Do not commit the `package-lock.json` this creates unless the app already has one.
-**In an app without the kit, the type check is weak until you add `@types/react`.** The old scaffold has none and
+**In an app without the kit, the type check is weak until you add `@types/react`.** The old starter has none and
 `strict: false`, so `tsc` passes on JSX it cannot type at all. Add `@types/react` and
 `@types/react-dom` to `devDependencies`, pinned to React's minor (`19.1.x` for React
 `19.1.2`). `npm run dev` works for layout, but the API calls will not, because the dev
-server does not serve `/api` (see "Local development"). The checklist at the end of this
+server does not serve `/api` (`debugging.md` → Local development). The checklist at the end of this
 file is what to check.
 
 ## File layout
@@ -80,7 +81,7 @@ studio/{alias}/
     dev/mock.ts            fixtures for `npm run dev:mock`
 ```
 
-An app created before the kit existed has only `components/app-layout.tsx` and no `components/ui/`: see `design.md` → Start from the kit.
+An app created before the kit existed has only `components/app-layout.tsx` and no `components/ui/`: see `registry.md`.
 
 ## The rules that break apps
 
@@ -153,7 +154,7 @@ throws `DatazoneApiError` — show its message rather than swallowing it. Never 
 concatenating user input.
 
 **In an app without the kit, patch `readError` before showing error messages.** Datazone's errors are
-`{message, detail: {…}, error_class}`, and the old scaffold reads only a string `detail`, so
+`{message, detail: {…}, error_class}`, and the old starter reads only a string `detail`, so
 `DatazoneApiError.message` is the whole JSON body — a 409 shows the user
 `{"message":"Instance with the same primary key already exists.",…}`. Add the `message`
 branch in `src/lib/datazone.ts`:
@@ -203,17 +204,15 @@ UI needs:
 **Queries go in endpoints.** The SQL lives server-side, the same query serves other
 consumers, and the bundle ships no table names. `executeQuery` is for prototyping and for
 ad-hoc read-only exploration screens; once a query is part of the app, move it into an
-endpoint. **Filters are not bound parameters.** The query is a Jinja2 template, and values
-are pasted in unquoted and unescaped. Quote and escape strings in the template, and pass
-numbers through `| int` / `| float`, as `datazone-endpoint` shows. Otherwise a user's `'`
-rewrites the query.
+endpoint. The query is a Jinja2 template: put string filters in single quotes, and Datazone
+escapes the value (from 1.8.3; `datazone-endpoint` shows what older deployments need). Never
+render a user's value outside quotes, as a column or a sort direction.
 
 **Logic goes in an action, called through an endpoint.** When the result is more than one
 query — combine two queries, apply business rules, call an external service — write it as
 a Python action and give it an `action` endpoint. The app still makes one `callEndpoint`
-call. Query-string parameters become the action's parameters and **arrive as strings**,
-whatever the type hints say, so convert them inside the action. Watch booleans in
-particular: `"false"` is truthy. The action **must return a list**, and that list is
+call. Query-string parameters become the action's parameters, converted to their type hints
+(from Datazone 1.8.7; before, they arrive as text, and `"false"` is truthy). The action **must return a list**, and that list is
 `records`. `page` and `page_size` are ignored, so the whole list comes back. Action
 endpoints run synchronously with a 300s cap; anything close to that is a flow.
 
@@ -264,9 +263,10 @@ that matter:
   return every project in the organisation, so a bare name lookup can return another
   project's `Order` or `Daily Revenue`. Keep the names in one file, `src/lib/resources.ts`, never
   scattered across pages.
-- **Filter and page on the server.** Instance lists take `page` and `page_size`. Endpoints
-  do not honour them, so give each endpoint `limit_rows` / `offset_rows` filters and page in
-  its SQL. Send lists as one comma-separated value, because a repeated parameter keeps only
+- **Filter and page on the server.** Instance lists take `page` and `page_size`. For an endpoint
+  behind a list page, declare `limit_rows` / `offset_rows` and return the total with
+  `count() OVER ()`, because the kit's `ep()` returns the rows only. Query endpoints also take `page`,
+  `page_size` and `sort_by` (from 1.8.3): then call `callEndpoint` and read `total` from its answer. Send lists as one comma-separated value, because a repeated parameter keeps only
   its last value. Loading a whole table to filter it in the browser is slow, and every
   query is capped at the deployment's row limit anyway.
 - **Give every async call three states** — loading, error, data — and every write a
@@ -350,19 +350,18 @@ so `branch` and the paths are written once. Ready to copy: `examples/src/lib/ord
 **Datazone studio apps use [shadcn/ui](https://ui.shadcn.com) (`new-york` style) on
 Tailwind 4**, with the single `radix-ui` package for primitives, `lucide-react` for icons,
 and `cn()` from `@/lib/utils` for class merging. Fonts are Inter and Roboto Mono,
-self-hosted. The design kit's base colour is `neutral`; a scaffold without the kit has `slate`.
+self-hosted. The design kit's base colour is `neutral`; an app without the kit has `slate`.
 
 Components are not a dependency: their source is copied into `src/components/ui/` and
-belongs to the app from then on. Add them from the official registry — `components.json`
-in the app is already configured for it:
+belongs to the app from then on. The kit has the ones it uses (`registry.md`), already fixed.
+Take others from the official registry — `components.json` in the app is configured for it:
 
 ```bash
 cd studio/<alias>
-npx shadcn@latest add button card table     # writes src/components/ui/
+npx -y shadcn@4.24.1 add accordion slider -y </dev/null     # writes src/components/ui/
 ```
 
-A scaffold with the design kit has its components in `src/components/ui/`. An older one ships only
-`app-layout.tsx` and no `ui/` folder. Datazone builds against these twenty:
+Datazone builds against these twenty:
 alert, avatar, badge, button, card, checkbox, dialog, dropdown-menu, input, label, popover,
 progress, select, separator, skeleton, switch, table, tabs, textarea, tooltip. Others in the
 registry work, but these are what the theme is verified against.
@@ -370,7 +369,7 @@ registry work, but these are what the theme is verified against.
 Compose from components rather than hand-writing markup — they carry the theme, focus
 states and keyboard behaviour. Plain Tailwind is right for layout.
 
-Then **fix what the CLI wrote**:
+Then **fix what the official registry wrote** (kit items need none of this):
 
 - **Every component imports `cn` from `"cn"`**, and `package.json` gains a `cn` package. The
   build passes and the classes merge wrongly. Point them at `@/lib/utils` and remove it:
@@ -407,48 +406,6 @@ utility class is silent, so the element just renders unstyled.
 **The look comes from the kit** (`design.md`): it brings its own `index.css` (neutral base, both themes, tokens
 for severity, charts and Orion), the shell and the shared components.
 
-## Local development
-
-`npm run dev` renders the app, but `BASE_URL` is `/`, so the SDK resolves the API to `/api`, which the dev server does
-not serve. The design kit's `vite.config.js` has a proxy for that. It reads the key from the environment, so the key
-never reaches the bundle:
-
-```bash
-DZ_DEV_PROXY=1 DATAZONE_HOST=https://<your-host> DATAZONE_API_KEY=… npx vite
-```
-
-Every request then runs as the owner of the key, writes included. Do not add `--host`.
-
-## Gotchas
-
-**`platform-limits.md` lists behaviour that returns wrong or empty results without an error** (row cap,
-`IS NOT NULL`, organisation-wide names, caching). Read it before writing SQL, objects or actions for an app.
-
-- **`Cannot find name 'X'` in the build log is a failed build.** Declare or import `X`.
-  Other type errors in the log do not fail the build.
-- **A green build is not a working app.** `base`, a missing `<Route>` and a leading-slash
-  asset path all build cleanly and fail in the browser.
-- **The build is per branch.** An app on `feat2` reads `feat2` only if you pass `branch`.
-- **`is_stale` means the branch moved on** since the served build — push then build, and
-  re-build after every push you want served.
-- **Statuses**: `NOT_BUILT`, `QUEUED`, `BUILDING`, `READY`, `ERROR`, `TIMEOUT`. Logs and
-  errors are on the Builds tab (`GET /studio-app-build/{id}/logs`).
-- **A bundle over 500 kB warns, and the build still succeeds.** Recharts alone crosses it;
-  the warning is not the failure you are looking for.
-- **Opening an app counts as a session**, and a `STUDIO_APP_SESSION` quota on the
-  organisation, project, user or app answers `429` on the app's `index.html` once reached. That
-  is a quota for an admin to raise, not a build problem. Reopening the same app on the same
-  branch within ten minutes is the same session.
-- **Deleting the app removes its directory** as well as the `config.yml` entry (whatever the
-  CLI's help text says); git history is the only way back.
-- **Cross-organisation access is refused**, not merely hidden: an app is served only to
-  users in its own organisation.
-- **The SDK is vendored per app**, so an app scaffolded a while ago carries an older copy. If
-  `executeQuery` in `src/lib/datazone.ts` reads `return apiFetch<T[]>("/dataset/query", …)` it
-  predates the response envelope and returns the whole object while typed as rows — it compiles
-  and fails on the first `.map`. Replace that one function with the current version.
-- **Do not commit secrets.** The bundle is public to anyone who can open the app.
-
 ## Verifying your work
 
 Before pushing, check that:
@@ -464,7 +421,7 @@ Before pushing, check that:
 - every instance call passes `branch` and addresses instances by `_key`
 - every flow run and every flow, action and endpoint lookup passes `branch`
 - no SQL the app depends on is concatenated from user input — it is in an endpoint whose
-  string filters are quoted and escaped in the template
+  string filters are in single quotes in the template
 - colours come from tokens, and the app has loading, error and empty states
 - `scripts/audit.sh` and `scripts/depth.sh` have been run and every line is fixed or explained
 - every poll has a cap and is cleared on unmount, and every trigger is disabled while running

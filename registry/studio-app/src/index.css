@@ -239,7 +239,7 @@
 }
 
 /* ---------------------------------------------------------------- 3. Handsontable in the app's skin.
-   Keep this block only when the app has an editable grid (references/patterns.md "Editable grid").
+   Keep this block only when the app has an editable grid (datazone-studio-app skill, references/patterns.md "Editable grid").
    The theme stylesheet is lazy-loaded after this file, so the rules use :root to win on specificity. */
 :root .ht-theme-main,
 :root .ht-theme-main-dark {

@@ -9,8 +9,9 @@ Contents: [Order of work](#order-of-work) · [Audit script](#audit-script) · [R
 
 ## Order of work
 
-An app that was created with the kit (`src/components/layout/app-shell.tsx` exists) already has steps 1–3: do not replace its files. Run
-the two scripts, and start at step 4.
+An app that has the kit (`src/components/layout/app-shell.tsx` exists) already has steps 1–3: do not replace its files. Run
+the two scripts, and start at step 4. For any other app, `app-base` from `registry.md` installs the files of steps 1–4; then go
+through the steps to move the app's code onto them.
 
 1. **Tokens.** Replace `src/index.css` with the kit's; keep app-only additions (a heat-map scale) at the end, in
    both themes. Apply the rename table. Build; check both themes.
@@ -28,7 +29,7 @@ the two scripts, and start at step 4.
 6. **Behaviour.** Filters into the URL; whole-row navigation; `SaveBar` for drafts; toasts for writes; English
    routes and query keys (add redirects from the old paths for one release).
 7. **Detail pages last:** head card, rail order, documents in a sheet. This is the only step that moves things around on screen.
-8. **Check** with the "Before you ship" list, in both languages, at 1440 and 390, light and dark.
+8. **Check** with the "Before you ship" list, in every language the app offers, at 1440 and 390, light and dark.
 
 Do not mix a migration step with a feature change. Do not restyle screens "while there" beyond the standard.
 
@@ -36,6 +37,7 @@ Do not mix a migration step with a feature change. Do not restyle screens "while
 
 ```bash
 bash <this skill>/scripts/audit.sh "studio/<alias>/src"
+AUDIT_MIGRATION=1 bash <this skill>/scripts/audit.sh "…/src"     # also: tokens from the rename table, non-English routes and query keys
 AUDIT_MAX=40 AUDIT_SKIP='components/graph/' bash <this skill>/scripts/audit.sh "…/src"     # more lines per check; leave paths out
 ```
 
@@ -47,10 +49,12 @@ It excludes `components/ui`, tests, the logo and the kit's own shared components
 - It cannot see what is missing. Check by eye: every `KpiCard` has `help`; every list reads its filters from
   `useSearchParams`; a detail page's open tab and open document are in the URL; there is one chart helper file
   and one grid wrapper; the header has the Orion button; `document.title` changes with the tab; statuses have
-  icons; `lib/format.ts` takes the UI language (an app's own `format.ts` may be Turkish-only).
-- Route words it knows are a fixed list; read `App.tsx` for any other non-English path.
+  icons; `lib/format.ts` takes the UI language (an app's own `format.ts` may know one language only).
+- With `AUDIT_MIGRATION=1` it knows a short list of Turkish route words; read `App.tsx` for any other non-English path.
 
 ## Rename table
+
+Names seen in apps built before the kit. Use the rows that match; an app may have other names for the same thing.
 
 | Old | New |
 |---|---|

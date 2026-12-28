@@ -10,7 +10,7 @@ export interface Insight {
 }
 
 /**
- * `load(subject, lang, force)` calls the app's explain action (references/ai.md of datazone-studio-app), e.g.
+ * `load(subject, lang, force)` calls the app's explain action (the datazone-studio-app skill, references/ai.md), e.g.
  * `(subject, lang, force) => act<Insight>("explain", { subject, lang, force })`. Pass a stable function.
  */
 export function useInsight(load: (subject: string, lang: string, force: boolean) => Promise<Insight>, subject: string | null) {

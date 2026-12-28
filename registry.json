@@ -1,0 +1,2662 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "datazone",
+  "homepage": "https://datazone.co",
+  "items": [
+    {
+      "name": "starter",
+      "type": "registry:item",
+      "title": "Studio app starter",
+      "description": "The complete starter app: configuration, shell, pages, shared components, tokens, data helpers, tests. For an app that was just created; it overwrites App.tsx, package.json and the theme.",
+      "files": [
+        {
+          "path": "registry/studio-app/.gitignore",
+          "type": "registry:file",
+          "target": "~/.gitignore"
+        },
+        {
+          "path": "registry/studio-app/.npmrc",
+          "type": "registry:file",
+          "target": "~/.npmrc"
+        },
+        {
+          "path": "registry/studio-app/components.json",
+          "type": "registry:file",
+          "target": "~/components.json"
+        },
+        {
+          "path": "registry/studio-app/package.json",
+          "type": "registry:file",
+          "target": "~/package.json"
+        },
+        {
+          "path": "registry/studio-app/src/App.tsx",
+          "type": "registry:file",
+          "target": "~/src/App.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/brand/datazone-logo.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/brand/datazone-logo.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/charts/chart-kit.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/charts/chart-kit.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/bits.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/bits.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/confirm-dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/confirm-dialog.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/empty-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/empty-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/error-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/error-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/kpi-card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/kpi-card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/list-bits.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/list-bits.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/page-header.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/page-header.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/page-skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/page-skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/route-boundary.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/route-boundary.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/session-banner.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/session-banner.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/status-badge.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/status-badge.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/app-shell.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/app-shell.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/command-palette.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/command-palette.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/context-strip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/context-strip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/header-controls.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/header-controls.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/nav.ts",
+          "type": "registry:file",
+          "target": "~/src/components/layout/nav.ts"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/ask-orion.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/ask-orion.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/markdown-lite.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/markdown-lite.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/orion-card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/orion-card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/orion-panel.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/orion-panel.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/alert.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/avatar.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/avatar.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/badge.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/badge.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/breadcrumb.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/checkbox.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/checkbox.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/command.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/command.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dialog.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/input.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/input.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/label.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/label.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/popover.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/popover.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/progress.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/progress.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/scroll-area.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/scroll-area.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/select.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/select.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/separator.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/separator.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/sheet.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/sonner.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/sonner.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/switch.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/switch.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/table.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/table.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tabs.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tabs.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/textarea.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/textarea.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/toggle.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tooltip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/context/orion-context.tsx",
+          "type": "registry:file",
+          "target": "~/src/context/orion-context.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/dev/mock.ts",
+          "type": "registry:file",
+          "target": "~/src/dev/mock.ts"
+        },
+        {
+          "path": "registry/studio-app/src/index.css",
+          "type": "registry:file",
+          "target": "~/src/index.css"
+        },
+        {
+          "path": "registry/studio-app/src/lib/__tests__/dict.test.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/__tests__/dict.test.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/__tests__/format.test.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/__tests__/format.test.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/api.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/api.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/app.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/app.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/data.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/data.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/datazone.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/datazone.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict-app.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict-app.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/format.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/format.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/insight.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/insight.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/me.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/me.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/objects.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/objects.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/resources.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/resources.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/scope.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/scope.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/session.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/session.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/status.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/status.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/theme.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/theme.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/url.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/url.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/utils.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/utils.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/xlsx.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/xlsx.ts"
+        },
+        {
+          "path": "registry/studio-app/src/main.tsx",
+          "type": "registry:file",
+          "target": "~/src/main.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/pages/not-found.tsx",
+          "type": "registry:file",
+          "target": "~/src/pages/not-found.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/pages/overview.tsx",
+          "type": "registry:file",
+          "target": "~/src/pages/overview.tsx"
+        },
+        {
+          "path": "registry/studio-app/tsconfig.json",
+          "type": "registry:file",
+          "target": "~/tsconfig.json"
+        },
+        {
+          "path": "registry/studio-app/vite.config.js",
+          "type": "registry:file",
+          "target": "~/vite.config.js"
+        }
+      ],
+      "docs": "Run `npm install`, then fill src/lib/app.ts, src/lib/dict-app.ts and src/components/layout/nav.ts."
+    },
+    {
+      "name": "app-base",
+      "type": "registry:item",
+      "title": "Studio app base for an existing app",
+      "description": "The kit without pages, App.tsx, datazone.ts and utils.ts, for an existing app that does not have it yet. Commit first: it overwrites main.tsx and index.css.",
+      "dependencies": [
+        "@fontsource-variable/inter@5.3.0",
+        "@fontsource-variable/roboto-mono@5.3.0",
+        "cmdk@1.1.1",
+        "fflate@0.8.3",
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7",
+        "recharts@3.10.1",
+        "sonner@2.0.7"
+      ],
+      "devDependencies": [
+        "@tailwindcss/vite@4.3.3",
+        "@types/node@24.19.0",
+        "@vitejs/plugin-react@5.2.0",
+        "tailwindcss@4.3.3",
+        "tw-animate-css@1.4.0",
+        "typescript@5.9.3",
+        "vite@7.3.6",
+        "vitest@3.2.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/brand/datazone-logo.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/brand/datazone-logo.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/charts/chart-kit.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/charts/chart-kit.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/bits.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/bits.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/confirm-dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/confirm-dialog.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/empty-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/empty-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/error-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/error-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/kpi-card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/kpi-card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/list-bits.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/list-bits.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/page-header.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/page-header.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/page-skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/page-skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/route-boundary.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/route-boundary.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/session-banner.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/session-banner.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/status-badge.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/status-badge.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/app-shell.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/app-shell.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/command-palette.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/command-palette.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/context-strip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/context-strip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/header-controls.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/header-controls.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/nav.ts",
+          "type": "registry:file",
+          "target": "~/src/components/layout/nav.ts"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/ask-orion.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/ask-orion.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/markdown-lite.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/markdown-lite.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/orion-card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/orion-card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/orion-panel.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/orion-panel.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/alert.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/avatar.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/avatar.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/badge.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/badge.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/breadcrumb.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/checkbox.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/checkbox.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/command.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/command.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dialog.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/input.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/input.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/label.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/label.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/popover.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/popover.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/progress.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/progress.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/scroll-area.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/scroll-area.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/select.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/select.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/separator.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/separator.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/sheet.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/sonner.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/sonner.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/switch.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/switch.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/table.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/table.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tabs.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tabs.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/textarea.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/textarea.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/toggle.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tooltip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/context/orion-context.tsx",
+          "type": "registry:file",
+          "target": "~/src/context/orion-context.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/dev/mock.ts",
+          "type": "registry:file",
+          "target": "~/src/dev/mock.ts"
+        },
+        {
+          "path": "registry/studio-app/src/index.css",
+          "type": "registry:file",
+          "target": "~/src/index.css"
+        },
+        {
+          "path": "registry/studio-app/src/lib/__tests__/dict.test.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/__tests__/dict.test.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/__tests__/format.test.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/__tests__/format.test.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/api.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/api.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/app.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/app.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/data.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/data.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict-app.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict-app.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/format.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/format.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/insight.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/insight.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/me.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/me.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/objects.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/objects.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/resources.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/resources.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/scope.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/scope.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/session.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/session.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/status.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/status.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/theme.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/theme.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/url.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/url.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/xlsx.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/xlsx.ts"
+        },
+        {
+          "path": "registry/studio-app/src/main.tsx",
+          "type": "registry:file",
+          "target": "~/src/main.tsx"
+        }
+      ],
+      "docs": "Copy the `overrides` block of the starter's package.json into the app's own."
+    },
+    {
+      "name": "tokens",
+      "type": "registry:item",
+      "title": "Theme tokens",
+      "description": "index.css: colour tokens for both themes, fonts, the editable grid skin.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/index.css",
+          "type": "registry:file",
+          "target": "~/src/index.css"
+        }
+      ]
+    },
+    {
+      "name": "datazone-logo",
+      "type": "registry:item",
+      "title": "Datazone logo",
+      "description": "The Datazone logo for the header. Exports: DatazoneLogo.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/brand/datazone-logo.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/brand/datazone-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-kit",
+      "type": "registry:item",
+      "title": "Chart kit",
+      "description": "Shared recharts parts: axes, grid, bar and line defaults, colours, frame, tooltip, legend. Exports: AXIS, GRID, CURSOR, BAR, LINE, VIZ, ChartFrame, ChartTip, ChartLegend.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/charts/chart-kit.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/charts/chart-kit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bits",
+      "type": "registry:item",
+      "title": "Bits",
+      "description": "Page parts: card block with loading and error states, info tooltip, value chip, entity tag, pager, save bar. Exports: InfoTip, HelpLink, Panel, ValueChip, EntityTag, Pager, SaveBar.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/bits.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/bits.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/empty-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/empty-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/error-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/error-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/alert.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tooltip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:item",
+      "title": "Confirm dialog",
+      "description": "Confirmation for destructive and workflow steps. Exports: ConfirmDialog.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/confirm-dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/confirm-dialog.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dialog.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:item",
+      "title": "Empty state",
+      "description": "Empty state: icon, title, why it is empty, what to do. Exports: EmptyState.",
+      "dependencies": [
+        "lucide-react@1.49.0"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/empty-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:item",
+      "title": "Error state",
+      "description": "Error state with retry. Exports: ErrorState.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/error-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/error-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/alert.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "kpi-card",
+      "type": "registry:item",
+      "title": "Kpi card",
+      "description": "KPI tile and KPI row: value, help, delta, link to the list behind it. Exports: KpiCard, KpiRow.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/kpi-card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/kpi-card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/bits.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/bits.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/empty-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/empty-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/error-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/error-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/alert.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tooltip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "list-bits",
+      "type": "registry:item",
+      "title": "List bits",
+      "description": "List page parts: search box, multi-value filter, clear filters, sortable header, whole-row link, back link. Exports: FILTER_ACTIVE, SearchInput, MultiFilter, ClearFilters, SortHead, rowLink, useListBack.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/list-bits.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/list-bits.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/input.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/input.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/table.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/table.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:item",
+      "title": "Page header",
+      "description": "Page title, subtitle, back link and actions. Exports: PageHeader.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/page-header.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/page-header.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/bits.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/bits.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/empty-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/empty-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/error-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/error-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/alert.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tooltip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "page-skeleton",
+      "type": "registry:item",
+      "title": "Page skeleton",
+      "description": "Loading skeleton of a page. Exports: PageSkeleton.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/page-skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/page-skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "route-boundary",
+      "type": "registry:item",
+      "title": "Route boundary",
+      "description": "Error boundary around a route, also for chunks missing after a new build. Exports: isChunkLoadError.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/route-boundary.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/route-boundary.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/error-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/error-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/alert.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "session-banner",
+      "type": "registry:item",
+      "title": "Session banner",
+      "description": "Banner shown when the session has expired. Exports: SessionBanner.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/session-banner.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/session-banner.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/session.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/session.ts"
+        }
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:item",
+      "title": "Status badge",
+      "description": "Status and severity badges: icon, label and colour. Exports: TONES, TONE_FILL, StatusBadge, SEVERITY, SeverityBadge, SeverityIcon.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/common/status-badge.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/status-badge.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/badge.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/badge.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:item",
+      "title": "App shell",
+      "description": "App shell: header, breadcrumb, tabs, scope slot, Orion button, banners. Exports: IS_PREVIEW, useCrumb, AppShell.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/layout/app-shell.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/app-shell.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/brand/datazone-logo.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/brand/datazone-logo.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/error-state.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/error-state.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/page-skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/page-skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/route-boundary.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/route-boundary.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/common/session-banner.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/common/session-banner.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/layout/header-controls.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/header-controls.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/markdown-lite.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/markdown-lite.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/orion-panel.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/orion-panel.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/alert.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/avatar.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/avatar.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/breadcrumb.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/separator.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/separator.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/sheet.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tabs.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tabs.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/textarea.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/textarea.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/toggle.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tooltip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/context/orion-context.tsx",
+          "type": "registry:file",
+          "target": "~/src/context/orion-context.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/me.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/me.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/session.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/session.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/theme.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:item",
+      "title": "Command palette",
+      "description": "Command palette (Cmd+K). Exports: CommandPalette.",
+      "dependencies": [
+        "cmdk@1.1.1",
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/layout/command-palette.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/command-palette.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/command.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/command.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dialog.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/context/orion-context.tsx",
+          "type": "registry:file",
+          "target": "~/src/context/orion-context.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        }
+      ]
+    },
+    {
+      "name": "context-strip",
+      "type": "registry:item",
+      "title": "Context strip",
+      "description": "Strip with data freshness and recompute. Exports: StripItem, ContextStrip.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/layout/context-strip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/context-strip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tooltip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "header-controls",
+      "type": "registry:item",
+      "title": "Header controls",
+      "description": "Header controls: Orion button, language and theme switch, user avatar. Exports: OrionButton, LangToggle, ThemeToggle, UserAvatar.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/layout/header-controls.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/layout/header-controls.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/avatar.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/avatar.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/toggle.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tooltip.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/context/orion-context.tsx",
+          "type": "registry:file",
+          "target": "~/src/context/orion-context.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/me.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/me.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/theme.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "ask-orion",
+      "type": "registry:item",
+      "title": "Ask orion",
+      "description": "Button that asks Orion a question with the facts on screen. Exports: AskOrion.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/orion/ask-orion.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/ask-orion.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/context/orion-context.tsx",
+          "type": "registry:file",
+          "target": "~/src/context/orion-context.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        }
+      ]
+    },
+    {
+      "name": "markdown-lite",
+      "type": "registry:item",
+      "title": "Markdown lite",
+      "description": "Small markdown renderer for Orion's answers. Exports: MarkdownLite.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/orion/markdown-lite.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/markdown-lite.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orion-card",
+      "type": "registry:item",
+      "title": "Orion card",
+      "description": "Card with Orion's stored explanation or brief. Exports: OrionCard.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/orion/orion-card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/orion-card.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/markdown-lite.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/markdown-lite.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/skeleton.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/context/orion-context.tsx",
+          "type": "registry:file",
+          "target": "~/src/context/orion-context.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/format.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/format.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        }
+      ]
+    },
+    {
+      "name": "orion-panel",
+      "type": "registry:item",
+      "title": "Orion panel",
+      "description": "Orion chat in a side panel. Exports: OrionPanel.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/orion/orion-panel.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/orion-panel.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/orion/markdown-lite.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/orion/markdown-lite.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/sheet.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/textarea.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/textarea.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/context/orion-context.tsx",
+          "type": "registry:file",
+          "target": "~/src/context/orion-context.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:item",
+      "title": "Alert",
+      "description": "shadcn/ui alert, already fixed for studio apps.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:item",
+      "title": "Avatar",
+      "description": "shadcn/ui avatar, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/avatar.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:item",
+      "title": "Badge",
+      "description": "shadcn/ui badge, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/badge.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:item",
+      "title": "Breadcrumb",
+      "description": "shadcn/ui breadcrumb, already fixed for studio apps.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:item",
+      "title": "Button",
+      "description": "shadcn/ui button, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:item",
+      "title": "Card",
+      "description": "shadcn/ui card, already fixed for studio apps.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/card.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:item",
+      "title": "Checkbox",
+      "description": "shadcn/ui checkbox, already fixed for studio apps.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/checkbox.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:item",
+      "title": "Command",
+      "description": "shadcn/ui command, already fixed for studio apps.",
+      "dependencies": [
+        "cmdk@1.1.1",
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/command.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/command.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:item",
+      "title": "Dialog",
+      "description": "shadcn/ui dialog, already fixed for studio apps.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dialog.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/button.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:item",
+      "title": "Dropdown menu",
+      "description": "shadcn/ui dropdown-menu, already fixed for studio apps.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:item",
+      "title": "Input",
+      "description": "shadcn/ui input, already fixed for studio apps.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/input.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:item",
+      "title": "Label",
+      "description": "shadcn/ui label, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/label.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:item",
+      "title": "Popover",
+      "description": "shadcn/ui popover, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/popover.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:item",
+      "title": "Progress",
+      "description": "shadcn/ui progress, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/progress.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:item",
+      "title": "Scroll area",
+      "description": "shadcn/ui scroll-area, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/scroll-area.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:item",
+      "title": "Select",
+      "description": "shadcn/ui select, already fixed for studio apps.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/select.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:item",
+      "title": "Separator",
+      "description": "shadcn/ui separator, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/separator.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:item",
+      "title": "Sheet",
+      "description": "shadcn/ui sheet, already fixed for studio apps.",
+      "dependencies": [
+        "lucide-react@1.49.0",
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:item",
+      "title": "Skeleton",
+      "description": "shadcn/ui skeleton, already fixed for studio apps.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:item",
+      "title": "Sonner",
+      "description": "shadcn/ui sonner, already fixed for studio apps.",
+      "dependencies": [
+        "sonner@2.0.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/sonner.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/sonner.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/theme.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:item",
+      "title": "Switch",
+      "description": "shadcn/ui switch, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/switch.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:item",
+      "title": "Table",
+      "description": "shadcn/ui table, already fixed for studio apps.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/table.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:item",
+      "title": "Tabs",
+      "description": "shadcn/ui tabs, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/tabs.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:item",
+      "title": "Textarea",
+      "description": "shadcn/ui textarea, already fixed for studio apps.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/textarea.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:item",
+      "title": "Toggle group",
+      "description": "shadcn/ui toggle-group, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/components/ui/toggle.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:item",
+      "title": "Toggle",
+      "description": "shadcn/ui toggle, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/toggle.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:item",
+      "title": "Tooltip",
+      "description": "shadcn/ui tooltip, already fixed for studio apps.",
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/components/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orion-context",
+      "type": "registry:item",
+      "title": "Orion context",
+      "description": "Orion chat state; useOrion().ask() opens the panel. Exports: OrionProvider, useOrion.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/context/orion-context.tsx",
+          "type": "registry:file",
+          "target": "~/src/context/orion-context.tsx"
+        },
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        }
+      ]
+    },
+    {
+      "name": "agent",
+      "type": "registry:item",
+      "title": "Agent",
+      "description": "Orion transport: find the agent, create a chat, stream an answer. Exports: findAgent, createChat, stopQuestion, cleanAnswer, parseEvent, ask.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/agent.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        }
+      ]
+    },
+    {
+      "name": "api",
+      "type": "registry:item",
+      "title": "Api",
+      "description": "Endpoint calls by name: ep() for queries, act() for actions, with the endpoint cache handled. Exports: bumpWrites, guard, ep, act.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/api.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/api.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/session.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/session.ts"
+        }
+      ]
+    },
+    {
+      "name": "data",
+      "type": "registry:item",
+      "title": "Data",
+      "description": "useAsync for loading data; num, str and bool converters. Exports: num, bool, str, useAsync.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/data.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "dict",
+      "type": "registry:item",
+      "title": "Dict",
+      "description": "The kit's own dictionary, English and Turkish. Exports: dict.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "type": "registry:item",
+      "title": "Format",
+      "description": "Number, money, percent, date and duration formats. Exports: EMPTY, toNumber, inputNumber, number, decimal, compact, money, signedMoney, pct, signedPct, points, dateParts, date, dateTime, timeOrDate, monthLabel, duration.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/format.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/format.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "i18n",
+      "type": "registry:item",
+      "title": "I18n",
+      "description": "t() and useT() over the dictionaries. Exports: translate, t, useT, useLang, localized.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/i18n.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/i18n.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/dict.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/dict.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "insight",
+      "type": "registry:item",
+      "title": "Insight",
+      "description": "Loads and refreshes Orion's stored text for a record. Exports: useInsight.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/insight.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/insight.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "lang",
+      "type": "registry:item",
+      "title": "Lang",
+      "description": "Current language: get, set, subscribe. Exports: getLang, setLang, useLangValue.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/lang.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/lang.ts"
+        }
+      ]
+    },
+    {
+      "name": "me",
+      "type": "registry:item",
+      "title": "Me",
+      "description": "The signed-in user. Exports: loadMe, useMe.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/me.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/me.ts"
+        }
+      ]
+    },
+    {
+      "name": "objects",
+      "type": "registry:item",
+      "title": "Objects",
+      "description": "Knowledge object records: list, create, update, history. Exports: listInstances, createInstance, updateInstance, instanceHistory.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/objects.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/objects.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/api.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/api.ts"
+        },
+        {
+          "path": "registry/studio-app/src/lib/session.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/session.ts"
+        }
+      ]
+    },
+    {
+      "name": "session",
+      "type": "registry:item",
+      "title": "Session",
+      "description": "Session expiry state. Exports: markSessionExpired, useSessionExpired.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/session.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/session.ts"
+        }
+      ]
+    },
+    {
+      "name": "stream",
+      "type": "registry:item",
+      "title": "Stream",
+      "description": "Raw fetch for streamed answers. Exports: apiFetchRaw.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/stream.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/stream.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:item",
+      "title": "Theme",
+      "description": "Light and dark theme switch. Exports: resolvedTheme, initTheme, setTheme, useTheme.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/theme.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "url",
+      "type": "registry:item",
+      "title": "Url",
+      "description": "List state in the URL: filters, sort, page. Exports: useUrlState, PAGE_SIZE.",
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/url.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/url.ts"
+        }
+      ]
+    },
+    {
+      "name": "xlsx",
+      "type": "registry:item",
+      "title": "Xlsx",
+      "description": "Excel export. Exports: colName, sheetNames, buildXlsx, downloadXlsx.",
+      "dependencies": [
+        "fflate@0.8.3"
+      ],
+      "files": [
+        {
+          "path": "registry/studio-app/src/lib/xlsx.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/xlsx.ts"
+        }
+      ]
+    }
+  ]
+}

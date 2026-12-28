@@ -7,7 +7,7 @@ it with one query on your deployment.
 
 | Symptom | Cause | Do |
 |---|---|---|
-| exactly 500 rows | every query, endpoint and `execute_query` in an action is capped, whatever the `LIMIT` | page with a total `ORDER BY`; aggregate in SQL; use `POST /dataset/export` for whole tables |
+| exactly 500 rows (the default cap; a deployment can set another) | every query, endpoint and `execute_query` in an action is capped, whatever the `LIMIT` | page with a total `ORDER BY`; aggregate in SQL; use `POST /dataset/export` for whole tables |
 | `WHERE x IS NOT NULL` finds nothing | materialised tables; `NOT (x IS NULL)` fails too | `isNotNull(x)` |
 | `NOT IN (SELECT …)` finds nothing | nullable column inside a CTE | `LEFT ANTI JOIN` |
 | an action works, but on no rows | `execute_query` returns nothing when the SQL failed | treat an empty result you did not expect as an error; run the SQL on its own |
@@ -26,7 +26,8 @@ Try aggregation and paging first.
   design kit). A script that sends a fixed value sees old data as well.
 - **Do not sanitise that value by removing `*/`**: `**//` becomes `*/` again after the removal. Allow digits only:
   `{% if synced_at %}/* {{ synced_at | int }} */{% endif %}` and send a number.
-- `page` is not usable as your own filter; use `limit_rows` / `offset_rows`. Filter names have at least three characters.
+- `page`, `page_size` and `sort_by` are built in on query endpoints (from 1.8.3) and never reach the template, so do not use
+  them as names of your own filters. Filter names have at least three characters.
 - For a moment during a deploy, reads can return 500. Retry reads twice; do not retry writes.
 
 ## Endpoints that already exist
@@ -66,7 +67,7 @@ SELECT f.finding_id, f.severity, f.amount, if(ifNull(s.st, '') = '', 'new', s.st
 FROM finding_1a2b3c f
 LEFT JOIN (SELECT finding_id, argMax(status, updated_at) AS st FROM object_main_pay_finding_024da849 GROUP BY finding_id) s
   ON s.finding_id = f.finding_id
-WHERE 1 {% if statuses %}AND has(splitByChar(',', '{{ statuses | replace("\\", "\\\\") | replace("'", "\\'") }}'), if(ifNull(s.st, '') = '', 'new', s.st)){% endif %}
+WHERE 1 {% if statuses %}AND has(splitByChar(',', '{{ statuses }}'), if(ifNull(s.st, '') = '', 'new', s.st)){% endif %}
 ORDER BY f.amount DESC, f.finding_id
 LIMIT {{ (limit_rows or 50) | int }} OFFSET {{ (offset_rows or 0) | int }}
 {% if synced_at %}/* {{ synced_at | int }} */{% endif %}
@@ -81,7 +82,7 @@ omitted fields being kept.
 
 ## Actions and flows
 
-- Parameters arrive as strings. Return a list.
+- Return a list. Before Datazone 1.8.7 parameters arrive as text, whatever the type hint.
 - Never define a function called `requests` in an action file: it shadows the module the platform uses.
 - Run heavy actions one after the other; two at once can drop the connection.
 - Python and REST nodes of a flow may run without user identity and without access to secrets. Test that first if a
@@ -89,12 +90,12 @@ omitted fields being kept.
 
 ## Build
 
-- **Out of memory at "transforming…"**: `rollup` 4.64.0 was installed. Copy the `overrides` block of `assets/scaffold/package.json`
-  (`rollup` 4.63.5). If it is already there, look for a very large file or dependency imported by the app and load it with `import()`.
+- **Out of memory at "transforming…"**: `rollup` 4.64.0 was installed. Pin the version the kit uses:
+  `npm pkg set overrides.rollup=4.63.5`. If it is already there, look for a very large file or dependency imported by the app and load it with `import()`.
 - **`ETARGET` at "Installing dependencies"**: a transitive package is too new for the build's registry. Pin it in `overrides`.
 - The served app needs a signed-in session; an API key gets a 404 even when the app works. To take screenshots from a
   script, run the kit's `vite.config.js` with `DZ_DEV_PROXY=1`, `DATAZONE_HOST` and
-  `DATAZONE_API_KEY` (`build.md` → Local development).
+  `DATAZONE_API_KEY` (`debugging.md` → Local development).
 
 ## Pipelines
 

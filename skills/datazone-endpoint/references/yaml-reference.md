@@ -1,8 +1,7 @@
 # Endpoint YAML reference
 
 Load this when writing an endpoint file or reading a deploy error. The rules and gotchas
-are in `SKILL.md`. Taken from the backend model on Datazone 1.8.0 and checked on a
-deployment.
+are in `SKILL.md`. Taken from the backend model on Datazone 1.8.8.
 
 ## File shape
 
@@ -58,24 +57,22 @@ The call takes `query` (required), `limit` (default 10) and `score_threshold`.
 |---|---|---|---|---|
 | `name` | string | yes | | At least 3 characters; `^[a-zA-Z0-9_-]+$` |
 | `type` | enum | yes | | `string`, `integer`, `float`, `boolean`, `date`, `datetime`, `enum` |
-| `optional` | bool | no | `true` | Only marks the parameter `required` in the OpenAPI spec |
-| `possible_values` | list of strings | no | `null` | Only lists the values in the OpenAPI spec |
+| `optional` | bool | no | `true` | `false`: a call without it is a 400 |
+| `possible_values` | list of strings | no | `null` | For `enum`: any other value is a 400 |
 
-At call time none of `type`, `optional` or `possible_values` is enforced. The value is
-the raw query-string text, a missing filter is undefined in the template, and a filter
-named `page`, `page_size` or `sort_by` never reaches the template.
+From Datazone 1.8.3 these are enforced at call time; before, they only filled the OpenAPI
+spec. In the template every value is text, a missing optional filter is undefined, and a
+filter named `page`, `page_size` or `sort_by` never arrives.
 
-`type` sets the OpenAPI schema only:
-
-| `type` | OpenAPI schema |
-|---|---|
-| `string` | `string` |
-| `integer` | `integer` |
-| `float` | `number` |
-| `boolean` | `boolean` |
-| `date` | `string`, format `date` |
-| `datetime` | `string`, format `date-time` |
-| `enum` | `string` with `enum: possible_values` |
+| `type` | Accepts | OpenAPI schema |
+|---|---|---|
+| `string` | anything; escaped for single quotes | `string` |
+| `integer` | digits with an optional sign | `integer` |
+| `float` | a number, also `1e5` | `number` |
+| `boolean` | `true`, `false`, `1`, `0` | `boolean` |
+| `date` | `2026-10-01` | `string`, format `date` |
+| `datetime` | ISO 8601 | `string`, format `date-time` |
+| `enum` | one of `possible_values`; escaped | `string` with `enum: possible_values` |
 
 **Duplicate names (case-insensitive) are rejected only by `POST /endpoint/create`.** A
 pushed file with both `Region` and `region` deploys. Avoid it: matching at call time is
@@ -85,7 +82,7 @@ case-sensitive, so the two act as separate parameters.
 
 A pushed file is checked in the deploy's `VALIDATE_SYNTAX` step. One bad endpoint file
 fails the whole deploy. Nothing in that commit is loaded, and the endpoints keep their
-last good definitions. Read the error from `GET /project/activities/<project_id>`:
+last good definitions. Read the error from `GET /api/v1/project/activities/<project_id>`:
 `items[0].deploy_steps[].errors[]` has `message` and `path`.
 
 | File content | Error message |

@@ -2,6 +2,7 @@
 # Finds the places where a studio app departs from the standard.
 #   bash scripts/audit.sh "<path to studio/<alias>/src>"
 # Every hit is a place to LOOK AT, not a verdict: read the line before reporting or changing it.
+# AUDIT_MIGRATION=1 adds the checks for apps built before the kit: old token names, non-English routes and query keys.
 # The kit itself reports nothing. Excluded everywhere: components/ui (shadcn's code), tests, the logo,
 # the kit's own shared components, and canvas renderers listed in AUDIT_SKIP (regex on the path).
 set -u
@@ -42,8 +43,6 @@ check "Tailwind palette class" "a semantic token (ai, info, success, warning, de
 check "error token" "destructive" '(text|bg|border|ring)-error\b|var\(--error\)'
 check "chart-1…5 used as a meaning" "ai for Orion, info / tones for status, viz-* in charts" \
   '(text|bg|border|ring|fill|stroke|from|to)-(l-|r-|t-|b-)?chart-[1-5]|var\(--chart-[1-5]\)'
-check "Old app-specific tokens" "see the rename table" \
-  'accent-orion|viz-budget|viz-actual|var\(--plan\)|var\(--actual\)|(bg|text|border)-(plan|actual)\b|status-(draft|submitted|approved|revision|not-started)|warning-soft|chart-bar|(bg|text|border)-brand'
 check "info on the same line as AI" "ai / ai-foreground" '(border|bg|text)-info[^"]*".*(Sparkles|[Oo]rion|[Aa]ssistant)|(Sparkles|Bot).*text-info'
 
 # ---- surfaces, titles
@@ -67,7 +66,7 @@ check "Number or date formatted in place" "lib/format.ts" \
   '\.toFixed\(|\.toLocaleString\(|\.toLocaleDateString\(|Intl\.(NumberFormat|DateTimeFormat)\(|[`>]%\{|\}%[`<]' '^\./lib/format\.ts$'
 check "Hard-coded locale" "the lang argument of lib/format.ts" '"(tr-TR|en-US|en-GB)"' '^\./lib/format\.ts$|^\./components/layout/header-controls\.tsx$'
 check "Inline tr / en pair" "a dict key" '\btx\(\s*["`]'
-check "Literal button text" "t(\"action.…\")" '>\s*(Kaydet|Vazgeç|İptal|Sil|Kapat|Gönder|Save|Cancel|Delete|Close|Submit)\s*<'
+check "Literal button text" "t(\"action.…\")" '>\s*(Save|Cancel|Delete|Close|Submit|Apply|Edit|Add)\s*<'
 check "Assistant named in copy (dictionary files)" "Orion" \
   "(tr|en): *[\"'\`][^\"'\`]*([Aa]sistan|[Aa]ssistant|\bBot\b)" '^\./lib/app\.ts$'
 check "Vendor, model or engine named in copy" "Orion / \"Datazone view\" / business words" \
@@ -79,14 +78,20 @@ check "Native confirm / prompt / alert" "ConfirmDialog / Dialog" 'window\.(confi
 check "Outline cancel in a dialog" "variant=\"ghost\"" 'variant="outline".*\{t\("[a-z_.]*cancel"\)|variant="outline".*(onOpenChange|setOpen|onClose)\(false\)' "$KIT"
 check "View state kept in useState" "useSearchParams (filters, sort, page, tab, selected record)" \
   'const \[(q|query|search|term|filter|filters|sort|sortBy|page|tab|view|selected|selectedId|expanded)[, ]' "$KIT"
-check "Non-English route" "English lower-case paths (redirect the old ones for one release)" \
-  'path="/?(uyari|uyarilar|bulgu|bulgular|ayar|ayarlar|dava|davalar|durusma|durusmalar|dokuman|dokumanlar|sirket|kilavuz|ozet|graf|analitik|asistan|kontrol|rapor|raporlar|senaryo|stok|bayi|gezgin|kalite|konsensus|mizan)[/":]|path="[^"]*[çğıöşüÇĞİÖŞÜ]'
-check "Non-English query key" "q, status, severity, sort, page, view, tab, period, company, version" \
-  "\.(get|getAll|set|delete|has)\([\"'](ara|sayfa|onem|tema|donem|sirket|kontrol|gorunum|segment|bayi|hesap|duzeltilen|kopru)[\"']"
 check "Save bar at the bottom" "SaveBar under the tabs (a bulk bar stays at the bottom)" 'sticky bottom-(0|4)' 'bulk'
 check "Raw table" "shadcn Table (markdown answers and the grid wrapper excepted)" '<table\b' "$KIT|markdown"
 check "Search input size" "Input className=\"h-8 pl-8\"" '(h-9|h-10)[^"]*pl-(8|9|10)|rounded-full[^"]*pl-(8|9)' "$KIT"
 check "Text arrows" "lucide TrendingUp / TrendingDown via KpiCard delta" '[↗↘↑↓▲▼]'
+
+# ---- only when moving an app built before the kit (AUDIT_MIGRATION=1)
+if [ "${AUDIT_MIGRATION:-0}" = 1 ]; then
+  check "Old app-specific tokens" "see the rename table" \
+    'accent-orion|viz-budget|viz-actual|var\(--plan\)|var\(--actual\)|(bg|text|border)-(plan|actual)\b|status-(draft|submitted|approved|revision|not-started)|warning-soft|chart-bar|(bg|text|border)-brand'
+  check "Non-English route" "English lower-case paths (redirect the old ones for one release)" \
+    'path="/?(uyari|uyarilar|bulgu|bulgular|ayar|ayarlar|dava|davalar|durusma|durusmalar|dokuman|dokumanlar|sirket|kilavuz|ozet|graf|analitik|asistan|kontrol|rapor|raporlar|senaryo|stok|bayi|gezgin|kalite|konsensus|mizan)[/":]|path="[^"]*[çğıöşüÇĞİÖŞÜ]'
+  check "Non-English query key" "q, status, severity, sort, page, view, tab, period, company, version" \
+    "\.(get|getAll|set|delete|has)\([\"'](ara|sayfa|onem|tema|donem|sirket|kontrol|gorunum|segment|bayi|hesap|duzeltilen|kopru)[\"']"
+fi
 
 printf '\n%s place(s) to look at.\n' "$total"
 [ "$total" -eq 0 ]

@@ -166,7 +166,7 @@ export function Pager({ page, pages, summary, onPage }: { page: number; pages: n
 /**
  * The one place a page's unsaved edits are saved or discarded: "n kaydedilmemiş değişiklik · Vazgeç · Kaydet (n)".
  * Render it directly under the tabs (first child of the page) while there are edits; it renders nothing otherwise.
- * `locked` replaces it with the read-only reason. ⌘S / Ctrl+S is wired by the page (see references/patterns.md).
+ * `locked` replaces it with the read-only reason. ⌘S / Ctrl+S is wired by the page (datazone-studio-app skill, references/patterns.md).
  */
 export function SaveBar({ count, saving, onSave, onDiscard, locked, extra }: { count: number; saving?: boolean; onSave: () => void; onDiscard: () => void; locked?: ReactNode; extra?: ReactNode }) {
   const t = useT()
