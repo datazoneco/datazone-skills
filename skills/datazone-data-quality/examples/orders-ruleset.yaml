@@ -1,0 +1,48 @@
+# rulesets/orders.yaml, registered in config.yml under `rulesets:`
+entity_alias: orders
+version: 1
+
+rules:
+  # Fails on the first returned row, and saves the rows
+  - alias: negative_amount
+    name: No order has a negative amount
+    severity: critical
+    check:
+      type: custom_query
+      measure: row_count
+      sql: SELECT * FROM orders WHERE amount < 0
+
+  # Tolerates late orders up to 5% of the dataset
+  - alias: late_shipping
+    name: Orders shipped more than 7 days late
+    severity: medium
+    check:
+      type: custom_query
+      measure: row_count
+      sql: |
+        SELECT order_id, ordered_at, shipped_at
+        FROM orders
+        WHERE dateDiff('day', ordered_at, shipped_at) > 7
+    thresholds:
+      warning: 2
+      failure: 5
+      unit: percent
+
+  # The query computes the number itself
+  - alias: orphan_share
+    name: Orders without a customer
+    severity: high
+    check:
+      type: custom_query
+      measure: column_value
+      measure_column: orphan_pct
+      sql: |
+        SELECT
+          count() AS rows_scanned,
+          countIf(customer_id IS NULL) AS failed_rows,
+          100.0 * countIf(customer_id IS NULL) / count() AS orphan_pct
+        FROM orders
+    thresholds:
+      warning: 1
+      failure: 2
+      unit: percent
