@@ -24,6 +24,11 @@ def main():
         assert path in files, f"the starter has no {path}"
     assert "base:" not in files["vite.config.js"], "vite.config.js sets base; the builder passes it"
     assert "basename={import.meta.env.BASE_URL}" in files["src/main.tsx"], "the router ignores the served path"
+    # Datazone replaces exactly this text with the app's name (northstar, core/studio_app/kit.py).
+    title = '"app.title": { tr: "Uygulama adı", en: "App name" }'
+    assert title in files["src/lib/dict-app.ts"], "dict-app.ts lost the default title, so new apps would not get their name"
+    quoted = json.dumps(name, ensure_ascii=False)
+    files["src/lib/dict-app.ts"] = files["src/lib/dict-app.ts"].replace(title, f'"app.title": {{ tr: {quoted}, en: {quoted} }}')
     package = json.loads(files["package.json"])
     for package_name, version in {**package["dependencies"], **package["devDependencies"]}.items():
         assert version[0].isdigit(), f"{package_name} is not pinned: {version}"
