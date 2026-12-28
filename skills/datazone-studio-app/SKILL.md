@@ -43,7 +43,7 @@ A small fix, or one page added to an app, needs only the rows it belongs to; an 
 
 1. **Blueprint.** Fill in every slot of the template in `references/blueprint.md`.
 2. **Create the app** in the UI, with `datazone studio-app create`, or `POST /studio-app/create`. Pull the branch.
-3. **Is the kit there?** `src/components/layout/app-shell.tsx` exists → start building. It does not → install it with one command,
+3. **Is the kit there?** `src/components/layout/app-shell.tsx` exists → start building (new apps have it). It does not → install it with one command,
    from `references/registry.md`. Never install `starter` over an app that has pages of its own.
 4. **Data, objects, actions, endpoints**, in three pushes (`references/blueprint.md` → Build in this order); each called once
    before a page uses it.

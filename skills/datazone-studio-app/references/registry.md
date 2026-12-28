@@ -16,8 +16,9 @@ git status --short
   app's version of that file: `git diff --stat`, and `git checkout -- <file>` for each file that should stay the app's own.
 - `npm_config_save_exact` keeps the versions exact; without it `package.json` gets `^` ranges. `starter` does not need it:
   it brings the whole `package.json`, and an `.npmrc` with the same setting.
-- **It needs a shell with npm and access to GitHub.** Orion runs it in its sandbox with `run_command`; the files it writes go
-  back to the workspace. Prefer it to tools that return a component's source for you to write.
+- **It needs a shell with npm and access to GitHub.** If you have the tool `install_ui_component` (Orion does), use it for every
+  install on this page instead: `install_ui_component(names=["kpi-card"], app_path="studio/<alias>")`. It keeps files the app has
+  changed and names them, so there is no `git status` step. `list_ui_components` lists the items.
 - Find items with `npx -y shadcn@4.24.1 search datazoneco/datazone-skills -q "<word>"`. For another version, append a branch
   or tag and quote it: `'datazoneco/datazone-skills/kpi-card#my-branch'`.
 
@@ -25,11 +26,11 @@ git status --short
 
 | The app | Do |
 |---|---|
-| just created, nothing of its own yet | `starter` (below) |
+| just created | Look for `src/components/layout/app-shell.tsx`: current Datazone versions create the app with the kit. Only when it is missing: `starter` (below) |
 | has `src/components/layout/app-shell.tsx` | it has the kit. Install single items only when their file is missing |
 | has its own pages but not the kit | `app-base` (below), then `migration.md` |
 
-**New app:**
+**New app that came without the kit** (an older Datazone version; with Orion's tool, use `app-base`, `overwrite=true`):
 
 ```bash
 cd studio/<alias>

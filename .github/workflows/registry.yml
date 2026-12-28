@@ -1,0 +1,37 @@
+name: Studio app registry
+
+# Datazone deployments create new studio apps from `main` within an hour of a merge, so a broken kit is a broken app
+# for every customer. This job builds the starter as a new app would be built.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: registry.json matches the kit
+        run: python3 scripts/build-registry.py --check
+      - name: registry.json is a valid shadcn registry
+        run: npx -y shadcn@4.24.1 registry validate
+      - name: Create an app from the starter
+        run: python3 scripts/create-app.py "$RUNNER_TEMP/app" "Demo app"
+      - name: Install, type check, test, build
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          npm install --no-audit --no-fund
+          npx tsc --noEmit
+          npx vitest run
+          npx vite build --base=/studio/demo/main/
+          grep -q 'src="/studio/demo/main/assets/' dist/index.html
+      - name: The kit follows its own standard
+        run: bash skills/datazone-studio-app/scripts/audit.sh registry/studio-app/src

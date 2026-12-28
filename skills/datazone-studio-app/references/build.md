@@ -18,8 +18,8 @@ route that silently does not exist.
 The app must already exist. Create it in the UI ("New studio app"), with
 `datazone studio-app create --name "Sales Dashboard" --project-id <id> [--branch …]`, or with
 `POST /studio-app/create`. Each writes a small working app and registers it in `config.yml` in
-one commit. Pull the branch, then install the kit over it with one command (`registry.md`). Do not
-write these files by hand.
+one commit. Current Datazone versions write the whole kit; if `src/components/layout/app-shell.tsx` is
+missing, install it with one command (`registry.md`). Do not write these files by hand.
 
 ```yaml
 # config.yml — created for you
