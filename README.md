@@ -86,7 +86,8 @@ folder for detail the agent loads on demand, `examples/` for working project fil
 `assets/` for files to copy into a project as they are.
 
 The studio app kit lives in `registry/studio-app/`, outside the skill, so agents install it instead of reading it.
-After changing it, run `python3 scripts/build-registry.py` and commit `registry.json` with it.
+After changing it, run `python3 scripts/build-registry.py` and commit `registry.json` with it. Datazone deployments
+create new apps from `main`, within an hour of a merge; CI builds the starter on every pull request.
 
 Examples are validated against Datazone's own Pydantic models — if you add one, make
 sure it deploys.
