@@ -49,7 +49,7 @@ rules:
 - `warning` alone does nothing. Always set `failure` when you want a result.
 
 Use a built-in check when one fits (`missing_percent`, `duplicate_count`, `format_check`,
-`freshness`). Use `custom_query` for everything else.
+`range_check`, `freshness`). Use `custom_query` for everything else.
 
 ## Custom SQL rules
 
@@ -115,24 +115,34 @@ tables. On an empty dataset a percent rule ends as `no_data`.
 - No default threshold. Without `failure` the rule ends as `not_evaluated`.
 - Return `rows_scanned` and `failed_rows` too if scoring formulas use them. They count as 0 when missing.
 
-### Value ranges
+## Value ranges
 
-**Do not write `range_check`, and do not use the Value Range library template.** A ruleset file has
-no field for a minimum and a maximum, so an inline `range_check` passes validation and ends as
-`error`. The template compares the percentage of bad rows with its 0 to 100000 limits, so it
-always passes. Return the rows outside the range instead:
+Use `range_check` with the minimum and the maximum in `thresholds`:
 
 ```yaml
   - alias: amount_in_range
     name: Amount is between 0 and 100000
     severity: medium
     check:
-      type: custom_query
-      measure: row_count
-      sql: SELECT * FROM orders WHERE amount < 0 OR amount > 100000
+      type: range_check
+      column: amount
+    thresholds:
+      comparator: between
+      value: 0                   # minimum
+      secondary_value: 100000    # maximum
+      unit: count
 ```
 
-Rows where the column is null are not returned. Add a `missing_percent` rule if it must be filled.
+- **One row outside the range fails the rule.** The minimum and the maximum themselves pass.
+- Rows where the column is null pass. Add a `missing_percent` rule if it must be filled.
+- Do not set `warning` or `failure`. Validation rejects them on a `range_check`.
+- `unit` only changes the metric: `count` (default) or `percent` of rows outside the range.
+- Numeric columns only. For dates, use `custom_query` with `measure: row_count`.
+- The Value Range library template checks 0 to 100000. Set the same `thresholds` block to change it.
+- `comparator`, `value` and `secondary_value` are ignored on every other check.
+
+To allow some rows outside the range, use `custom_query` with `measure: row_count` and a `failure`:
+`SELECT * FROM orders WHERE amount < 0 OR amount > 100000`.
 
 ## What validation rejects
 
@@ -141,6 +151,10 @@ Rows where the column is null are not returned. Add a `missing_percent` rule if 
 | `Rule "x" uses measure, which only custom_query checks support.` | Remove `measure` / `measure_column`, or use `type: custom_query` |
 | `Rule "x" sets measure_column, which measure: row_count does not use.` | Remove `measure_column`, or use `measure: column_value` |
 | `rules.0.check.measure: Input should be 'row_count' or 'column_value'` | Fix the value |
+| `Rule "x" needs a range in thresholds: comparator: between, value (min) and secondary_value (max), both numbers.` | Add all three to the `range_check` |
+| `Rule "x" has a value (min) greater than its secondary_value (max).` | Swap them |
+| `Rule "x" sets warning or failure, which range_check does not use; set comparator: between, value (min) and secondary_value (max).` | Remove them, set the range |
+| `Rule "x" uses unit: hours; range_check supports count or percent.` | Use `count` or `percent` |
 | `Rule "x" needs a severity.` | Add `severity` |
 
 **Validation does not run the SQL.** A missing `sql`, a syntax error or a wrong column name
@@ -163,9 +177,9 @@ For `row_count`, select the columns that explain the problem (or `*`), not only 
 | Symptom | Likely cause |
 |---|---|
 | Push changed nothing | The YAML did not validate, the file is not under `rulesets/`, or `entity_alias` is unknown |
-| `error` | The SQL failed, `sql` is missing, the query does not return `measure_column`, or the rule is a `range_check` |
+| `error` | The SQL failed, `sql` is missing, the query does not return `measure_column`, or a `range_check` is on a date or text column |
 | `not_evaluated` | No `failure` threshold |
-| `no_data` | The metric is null, for example a percent rule on an empty dataset, or no `metric_value` column |
+| `no_data` | The metric is null, for example a percent rule on an empty dataset, or no `metric_value` column. A `range_check` on an empty dataset |
 | `row_count` rule always has metric 1 | The SQL returns `count()` instead of the bad rows |
 
 `GET /ruleset/get-preview-sql/{ruleset_id}/{alias}` returns the exact SQL a rule runs.
